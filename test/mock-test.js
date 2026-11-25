@@ -378,6 +378,25 @@ async function nhl() {
   await M.run('nhl', S.SPORTS.nhl, b.games).catch(() => {});
   assert.strictEqual(asked, 0, 'after a 403, MoneyPuck is not asked again for an hour');
 
+  // Home-and-home on back-to-back days (live, 2026-11-25): Kalshi listed Nov 27 SEA@EDM and Nov 28 EDM@SEA,
+  // ESPN's window only had Nov 27. The Nov 28 market must not land on the Nov 27 game, in either order.
+  const { attach } = require('../lib/board');
+  const NT = (abbr, location, nick) => ({ abbr, location, nick, name: `${location} ${nick}`, short: nick });
+  const kev = (ticker, day, a, b, ask) => ({ ticker, day, dayExact: true, url: ticker, sides: [{ label: a, code: '', price: { ask, via: 'yes' } }, { label: b, code: '', price: { ask: 1 - ask, via: 'yes' } }] });
+  const nov27 = kev('KXNHLGAME-26NOV27SEAEDM', '2026-11-27', 'Seattle', 'Edmonton', 0.35);
+  const nov28 = kev('KXNHLGAME-26NOV28EDMSEA', '2026-11-28', 'Edmonton', 'Seattle', 0.61);
+  for (const order of [[nov27, nov28], [nov28, nov27]]) {
+    const gm = [{ id: 'x', day: '2026-11-27', away: NT('SEA', 'Seattle', 'Kraken'), home: NT('EDM', 'Edmonton', 'Oilers') }];
+    assert.deepStrictEqual(attach(gm, order, 'kalshi'), { listed: 2, matched: 1 });
+    assert.strictEqual(gm[0].kalshi.ticker, 'KXNHLGAME-26NOV27SEAEDM');
+    assert.strictEqual(gm[0].kalshi.away.ask, 0.35);
+  }
+  const lone = [{ id: 'y', day: '2026-11-27', away: NT('SEA', 'Seattle', 'Kraken'), home: NT('EDM', 'Edmonton', 'Oilers') }];
+  assert.deepStrictEqual(attach(lone, [nov28], 'kalshi'), { listed: 1, matched: 0 }, 'the next day’s market alone is not this game');
+  // A slug-dated (UTC) Polymarket market may still be a day off.
+  const slugDated = { ...kev('p', '2026-11-28', 'Kraken', 'Oilers', 0.4), dayExact: false };
+  assert.deepStrictEqual(attach(lone, [slugDated], 'poly'), { listed: 1, matched: 1 });
+
   // Elo mechanics on the real month of results.
   const E = require('../lib/models/nhl-elo');
   const res = E.results([fx('espn-nhl-month.json')]);
