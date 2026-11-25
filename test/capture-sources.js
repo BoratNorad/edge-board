@@ -101,6 +101,22 @@ const JOBS = {
     save(`fd-E0-${cur}.csv`, await get(`https://football-data.co.uk/mmz4281/${cur}/E0.csv`, true));
     save(`fd-E0-${prev}.csv`, await get(`https://football-data.co.uk/mmz4281/${prev}/E0.csv`, true));
   },
+  async tennis() {
+    // Tennis Abstract home + one Challenger page, and the Kalshi matches of that tournament.
+    const home = await get('https://www.tennisabstract.com/', true);
+    save('tennisabstract-home.htm', home);
+    const TA = require('../lib/models/tennis-abstract');
+    const links = TA.tournamentLinks(home, 'atp');
+    const km = await get(`${KALSHI}/markets?series_ticker=KXATPCHALLENGERMATCH&status=open&limit=1000`);
+    // pick the tournament with the most open Kalshi matches that also has a forecast page
+    const byEvent = {};
+    for (const m of km.markets) { const e = (/ in the (.+?) after /.exec(m.rules_primary || '') || [])[1]; if (e) (byEvent[e] = byEvent[e] || []).push(m); }
+    const best = Object.entries(byEvent).map(([e, ms]) => [e, ms, links.find(u => TA.wanted(u, [e]))]).filter(x => x[2]).sort((a, b) => b[1].length - a[1].length)[0];
+    if (!best) throw new Error('no Challenger with both markets and a forecast page');
+    save('tennisabstract-tournament.htm', await get(best[2], true));
+    save('kalshi-atp-markets.json', { markets: best[1], cursor: '' });
+    console.log('tournament:', best[0], best[2]);
+  },
 };
 
 (async () => {

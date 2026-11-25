@@ -481,6 +481,84 @@ async function soccer() {
   assert.strictEqual(matchSoccer(['Man City', 'Leeds'], day, games).game, games[0]);
 }
 
+/* ---------- 8. tennis: Tennis Abstract forecasts, games built from markets, player names ---------- */
+
+async function tennis() {
+  const S = freshServer();
+  const TA = require('../lib/models/tennis-abstract');
+  const html = fs.readFileSync(path.join(FIX, 'tennisabstract-tournament.htm'), 'utf8');
+  const t = TA.parseTournament(html);
+  assert.ok(t && t.players.size >= 16 && t.upcoming.length >= 4, 'forecast table and upcoming matches parsed');
+  // every forecast we would use splits the round between the two players
+  let checked = 0;
+  for (const u of t.upcoming) {
+    const p = TA.matchProb(t, u.a, u.b), q = TA.matchProb(t, u.b, u.a);
+    if (p == null) continue;
+    near(p + q, 1, `${u.a} v ${u.b}`);
+    checked++;
+  }
+  assert.ok(checked >= 4, 'several pending matches priced');
+  assert.strictEqual(TA.matchProb(t, t.upcoming[0].a, t.upcoming[1].a), null, 'two players who are not opponents get no number');
+  const home = fs.readFileSync(path.join(FIX, 'tennisabstract-home.htm'), 'utf8');
+  const atpLinks = TA.tournamentLinks(home, 'atp'), wtaLinks = TA.tournamentLinks(home, 'wta');
+  assert.ok(atpLinks.length > 3 && atpLinks.every(u => !/\/\d{4}WTA/.test(u)));
+  assert.ok(wtaLinks.every(u => /\/\d{4}WTA/.test(u)));
+  assert.ok(TA.wanted('https://www.tennisabstract.com/current/2026SanSalvadorChallenger.html', ['2026 ATP Challenger San Salvador Round Of 16']));
+  assert.ok(!TA.wanted('https://www.tennisabstract.com/current/2026SanSalvadorChallenger.html', ['2026 ATP Challenger Ankara Round Of 16']));
+
+  // Board: games come from the Kalshi matches; the forecast attaches by both player names.
+  const km = fx('kalshi-atp-markets.json');
+  // keep every match pre-start for the test, whatever today's date is
+  for (const m of km.markets) m.occurrence_datetime = new Date(Date.now() + 6 * 3600e3).toISOString();
+  global.fetch = async url => {
+    const u = new URL(url);
+    if (u.host === 'www.tennisabstract.com') return reply(u.pathname === '/' ? home : html);
+    if (u.host === 'api.elections.kalshi.com') return reply(u.searchParams.get('series_ticker') === 'KXATPCHALLENGERMATCH' ? km : { markets: [], cursor: '' });
+    return reply([]);
+  };
+  const b = await S.buildBoard({ atp: S.SPORTS.atp });
+  assert.deepStrictEqual(b.errors, []);
+  const st = b.stats.atp;
+  assert.strictEqual(st.games, st.kalshi.listed);
+  assert.ok(st.models['tennis-abstract'] >= 3, `forecasts attached: ${st.models['tennis-abstract']}`);
+  for (const g of b.games) {
+    const m = g.models['tennis-abstract'];
+    assert.ok(g.versus && g.kind === 'two');
+    if (!m) continue;
+    // orientation: the forecast's number for the Kalshi "away" player is that player's own number
+    const fa = [...t.upcoming].map(u => [u, TA.matchProb(t, u.a, u.b)]).find(([u]) => S.playerScore(u.a, g.away.name) >= 2 || S.playerScore(u.b, g.away.name) >= 2);
+    if (fa && fa[1] != null) near(m.away, S.playerScore(fa[0].a, g.away.name) >= 2 ? fa[1] : 1 - fa[1], `orientation ${g.away.name}`);
+    assert.ok(g.kalshi.url.startsWith('https://kalshi.com/markets/kxatpchallengermatch/challenger-atp/'));
+  }
+  // A Polymarket match joins the Kalshi game by player names, in either order and spelling.
+  const { marketGames } = require('../lib/board');
+  const k1 = { ticker: 'KX-1', day: '2026-11-25', url: 'u', start: new Date(Date.now() + 3600e3).toISOString(), event: 'E',
+    sides: [{ label: 'Félix Auger-Aliassime', code: 'AUG', price: { ask: 0.6, via: 'yes' } }, { label: 'Alexander Zverev', code: 'ZVE', price: { ask: 0.42, via: 'yes' } }] };
+  const k2 = { ...k1, ticker: 'KX-2', sides: [{ label: 'Mischa Zverev', code: 'ZVE', price: { ask: 0.3, via: 'yes' } }, { label: 'Jannik Sinner', code: 'SIN', price: { ask: 0.72, via: 'yes' } }] };
+  const p1 = { slug: 'atp-zverev-auger', day: '2026-11-25', url: 'p', sides: [{ label: 'A. Zverev', price: { ask: 0.41 } }, { label: 'Felix Auger Aliassime', price: { ask: 0.6 } }] };
+  const p2 = { slug: 'atp-zverev-x', day: '2026-11-25', url: 'p', sides: [{ label: 'Zverev', price: { ask: 0.5 } }, { label: 'Carlos Alcaraz', price: { ask: 0.5 } }] };
+  const r = marketGames('atp', S.SPORTS.atp, [k1, k2], [p1, p2]);
+  assert.deepStrictEqual([r.kStats, r.pStats], [{ listed: 2, matched: 2 }, { listed: 2, matched: 1 }]);
+  const gA = r.games.find(g => g.id === 'KX-1');
+  assert.deepStrictEqual([gA.poly.home.label, gA.poly.home.ask, gA.poly.away.label], ['A. Zverev', 0.41, 'Felix Auger Aliassime']);
+  assert.ok(r.games.find(g => g.id === 'poly:atp-zverev-x'), '"Zverev" with an unknown opponent is not forced onto a Zverev game');
+
+  // Player names that must (not) match.
+  const P = S.playerScore;
+  const pairs = [
+    ['Félix Auger-Aliassime', 'Felix Auger Aliassime', 3], ['J. Sinner', 'Jannik Sinner', 2], ['Sinner Jannik', 'Jannik Sinner', 3], ['Sinner J.', 'Jannik Sinner', 2],
+    ['Niels Mcdonald', 'Niels McDonald', 3], ['Frances Tiafoe Jr.', 'Frances Tiafoe', 3], ['Joao Fonseca', 'João Fonseca', 3], ['A. de Minaur', 'Alex de Minaur', 2],
+    ['Luciano Emanuel Ambrogi', 'Luciano Ambrogi', 2], ['Bautista Agut', 'Roberto Bautista Agut', 1],
+    ['Alexander Zverev', 'Mischa Zverev', 0], ['A. Zverev', 'Mischa Zverev', 0], ['Venus Williams', 'Serena Williams', 0], ['Sebastian Korda', 'Sebastian Baez', 0],
+    ['Andres Martin', 'Andrej Martin', 0], ['Andres Martin', 'Juan Cruz Martin Manzano', 0],
+  ];
+  const wrong = pairs.filter(([a, b2, w]) => P(a, b2) !== w).map(([a, b2, w]) => `${a} | ${b2}: ${P(a, b2)} want ${w}`);
+  assert.deepStrictEqual(wrong, []);
+  const two = [{ name: 'Alexander Zverev' }, { name: 'Mischa Zverev' }];
+  assert.strictEqual(S.matchPlayer('Zverev', two), null, 'surname shared by two candidates: no match');
+  assert.strictEqual(S.matchPlayer('A. Zverev', two).item.name, 'Alexander Zverev');
+}
+
 /* ---------- 4. plumbing: isolation and caching ---------- */
 
 async function plumbing() {
@@ -523,6 +601,7 @@ async function plumbing() {
   await section('three-way pricing', threeWay);
   await section('NHL: MoneyPuck and Elo', nhl);
   await section('soccer: xG model and club names', soccer);
+  await section('tennis: forecasts and player names', tennis);
   if (failures) { console.error(`${failures} section(s) failed`); process.exit(1); }
   console.log('All checks passed');
 })();
