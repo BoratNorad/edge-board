@@ -184,6 +184,7 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
   <p class="note">Edges here mean ESPN’s model disagrees with the market. Markets are usually the sharper of the two, so a big gap is a reason to check injuries, lineups and news before betting, not proof of value. Prices are the best ask at the last refresh and move fast.</p>
 </main>
 
+<script src="/ev.js"></script>
 <script>
 (() => {
   'use strict';
@@ -214,17 +215,11 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
   }
   const teamName = t => (t.rank ? `<span class="rank">${t.rank}</span> ` : '') + esc(t.short || t.name);
 
-  function feeFor(venue, p) {
-    if (venue === 'kalshi') return S.kFee ? 0.07 * p * (1 - p) : 0;
-    return p * (Number(S.pFee) || 0) / 100;
-  }
-
   function quote(g, side, venue) {
     const v = g[venue], q0 = g.espn;
     if (!v || !v[side] || v[side].ask == null || !q0) return null;
-    const p = v[side].ask, q = side === 'home' ? q0.home : 1 - q0.home;
-    const cost = p + feeFor(venue, p), ev = q - cost;
-    return { g, side, venue, p, q, cost, ev, roi: ev / cost, kelly: ev / (1 - cost), info: v[side], link: v.url, ticker: v.ticker };
+    const q = side === 'home' ? q0.home : 1 - q0.home;
+    return { g, side, venue, ...EdgeEV.price(v[side].ask, q, venue, S), info: v[side], link: v.url, ticker: v.ticker };
   }
 
   function bets() {

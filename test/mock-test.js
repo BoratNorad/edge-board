@@ -256,6 +256,65 @@ function nameTable() {
   assert.deepStrictEqual(wrong, []);
 }
 
+/* ---------- 5. three-way (soccer) pricing ---------- */
+
+function threeWay() {
+  freshServer();
+  const { kalshiParse, polyParse, polyParse3 } = require('../lib/venues');
+  const { attach } = require('../lib/board');
+  const EV = require('../public/ev.js');
+
+  // Kalshi, real EPL markets: three outcomes, each at its own Yes ask.
+  const km = fx('kalshi-epl-markets.json').markets;
+  const k3 = kalshiParse(km, { series: 'KXEPLGAME', slug: 'english-premier-league-game' }, 'three');
+  const nm = k3.find(e => e.ticker === 'KXEPLGAME-26DEC02NEWMUN');
+  assert.deepStrictEqual(nm.sides.map(x => [x.label, x.price.ask, x.price.via]), [['Newcastle', 0.38, 'yes'], ['Manchester United', 0.39, 'yes']]);
+  assert.deepStrictEqual(nm.draw, { ask: 0.25, via: 'yes', ticker: 'KXEPLGAME-26DEC02NEWMUN-TIE', label: 'Draw' });
+  assert.strictEqual(nm.url, 'https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec02newmun');
+  // Everton–Fulham: No on Everton (90¢) is cheaper than Yes on Fulham (91¢), but it also wins on a draw,
+  // so it is not the same bet. Three-way must keep 91¢ Yes; the two-way shortcut would wrongly pick 90¢.
+  const ef3 = k3.find(e => e.ticker === 'KXEPLGAME-26DEC06EVEFUL').sides.find(x => x.label === 'Fulham');
+  assert.deepStrictEqual([ef3.price.ask, ef3.price.via], [0.91, 'yes']);
+  const ef2 = kalshiParse(km, { series: 'KXEPLGAME', slug: 'x' }, 'two').find(e => e.ticker === 'KXEPLGAME-26DEC06EVEFUL');
+  assert.strictEqual(ef2.draw, undefined, 'two-way parse has no draw field');
+  assert.ok(k3.every(e => e.draw), 'every three-way event has its draw price');
+
+  // Polymarket, real EPL markets: three Yes/No markets per match grouped into one event.
+  const pm = fx('poly-epl-markets.json');
+  assert.deepStrictEqual(polyParse(pm, 'epl'), [], 'two-way parser ignores Yes/No soccer markets');
+  const p3 = polyParse3(pm, 'epl');
+  assert.strictEqual(p3.length, 3);
+  const nc = p3.find(e => e.slug === 'epl-not-che-2026-11-27');
+  assert.deepStrictEqual(nc.sides.map(x => [x.label, x.price.ask]), [['Nottingham Forest FC', 0.38], ['Chelsea FC', 0.35]]);
+  assert.deepStrictEqual(nc.draw, { ask: 0.28, approx: false, label: 'Draw' });
+  assert.strictEqual(nc.day, '2026-11-27');
+  assert.strictEqual(nc.url, 'https://polymarket.com/event/epl-not-che-2026-11-27');
+
+  // Attaching keeps the draw price with the game.
+  const T = (abbr, name) => ({ abbr, name, short: name, location: name, nick: name });
+  const games = [{ id: 'g', day: '2026-11-27', home: T('NFO', 'Nottingham Forest FC'), away: T('CHE', 'Chelsea FC'), kind: 'three' }];
+  assert.deepStrictEqual(attach(games, p3, 'poly'), { listed: 3, matched: 1 });
+  assert.strictEqual(games[0].poly.draw.ask, 0.28);
+  assert.strictEqual(games[0].poly.home.label, 'Nottingham Forest FC');
+
+  // EV per outcome. Model: home 40%, draw 27%, away 33%. Prices: the Polymarket asks above.
+  assert.deepStrictEqual(EV.outcomes({ kind: 'three' }), ['home', 'draw', 'away']);
+  assert.deepStrictEqual(EV.outcomes({ kind: 'two' }), ['home', 'away']);
+  const model = { home: 0.40, draw: 0.27, away: 0.33 };
+  const S0 = { kFee: true, pFee: 0 };
+  const home = EV.price(0.38, EV.prob(model, 'home'), 'poly', S0);
+  near(home.cost, 0.38, 'no Polymarket fee by default'); near(home.ev, 0.02, 'home edge'); near(home.roi, 0.02 / 0.38, 'home return');
+  near(home.kelly, 0.02 / 0.62, 'home Kelly');
+  const draw = EV.price(0.28, EV.prob(model, 'draw'), 'poly', S0);
+  near(draw.ev, -0.01, 'draw edge is q(draw) - price, not derived from the other sides');
+  // Kalshi fee on the 25¢ draw: 0.07 × 0.25 × 0.75 = 1.3125¢
+  const kd = EV.price(0.25, 0.30, 'kalshi', S0);
+  near(kd.cost, 0.25 + 0.013125, 'Kalshi taker fee'); near(kd.ev, 0.30 - 0.263125, 'edge after fee');
+  near(EV.price(0.25, 0.30, 'kalshi', { kFee: false }).cost, 0.25, 'fee switch off');
+  near(EV.price(0.5, 0.6, 'poly', { pFee: 2 }).cost, 0.51, 'Polymarket fee setting, % of cost');
+  assert.strictEqual(EV.prob({ home: 0.6 }, 'draw'), null, 'no draw number: no draw bet');
+}
+
 /* ---------- 4. plumbing: isolation and caching ---------- */
 
 async function plumbing() {
@@ -295,6 +354,7 @@ async function plumbing() {
   await section('hand-made edge cases', edgeCases);
   await section('team-name confusion table', nameTable);
   await section('isolation and caching', plumbing);
+  await section('three-way pricing', threeWay);
   if (failures) { console.error(`${failures} section(s) failed`); process.exit(1); }
   console.log('All checks passed');
 })();
