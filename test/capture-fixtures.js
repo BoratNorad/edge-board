@@ -10,7 +10,7 @@
 // mock-test.js) when you refresh.
 const fs = require('fs');
 const path = require('path');
-const { LEAGUES, matchGame } = require('../server.js');
+const { SPORTS, matchGame } = require('../server.js');
 
 const OUT = path.join(__dirname, 'fixtures');
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports';
@@ -72,7 +72,8 @@ function gamesOf(sb) {
   fs.mkdirSync(OUT, { recursive: true });
   for (const [key, P] of Object.entries(PLAN)) {
     if (leagues.length && !leagues.includes(key)) continue;
-    const L = LEAGUES[key];
+    const S = SPORTS[key];
+    const L = { espn: S.schedule.path, espnQuery: S.schedule.query, kalshi: S.kalshi[0].series, poly: S.poly.prefix, polyTag: S.poly.tag };
 
     if (only.includes('espn')) {
       const sb = await get(`${ESPN}/${L.espn}/scoreboard?dates=${P.date}&limit=500${L.espnQuery || ''}`);

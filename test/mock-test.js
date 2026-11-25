@@ -10,13 +10,19 @@ const path = require('path');
 
 const FIX = path.join(__dirname, 'fixtures');
 const fx = name => JSON.parse(fs.readFileSync(path.join(FIX, name), 'utf8'));
-const { LEAGUES } = require('../server.js');
+const { SPORTS } = require('../server.js');
 // "/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard" -> "cbb"
-const leagueOf = p => Object.keys(LEAGUES).find(k => p.includes(`/${LEAGUES[k].espn}/`));
-const reply = body => ({ ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(body)) });
+const leagueOf = p => Object.keys(SPORTS).find(k => p.includes(`/${SPORTS[k].schedule.path}/`));
+// Fake fetch response: JSON bodies are serialized, strings (HTML/CSV fixtures) are passed through.
+const reply = body => {
+  const text = typeof body === 'string' ? body : JSON.stringify(body);
+  return { ok: true, status: 200, text: async () => text, json: async () => JSON.parse(text) };
+};
 
 function freshServer() {
-  delete require.cache[require.resolve('../server.js')]; // server.js caches summaries and /sports
+  // server.js and lib/ cache responses in module state: start each section from a clean slate
+  const root = path.resolve(__dirname, '..');
+  for (const k of Object.keys(require.cache)) if (k.startsWith(root) && !k.includes(`${path.sep}test${path.sep}`)) delete require.cache[k];
   return require('../server.js');
 }
 
@@ -30,8 +36,8 @@ const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-9, `${msg}: ${a} != $
 /* ---------- 1. real fixtures ---------- */
 
 async function realFixtures() {
-  const tagLeague = Object.fromEntries(Object.entries(LEAGUES).map(([k, L]) => [L.polyTag, k]));
-  const seriesLeague = Object.fromEntries(Object.entries(LEAGUES).map(([k, L]) => [L.kalshi, k]));
+  const tagLeague = Object.fromEntries(Object.entries(SPORTS).map(([k, S]) => [S.poly.tag, k]));
+  const seriesLeague = Object.fromEntries(Object.entries(SPORTS).flatMap(([k, S]) => S.kalshi.map(x => [x.series, k])));
 
   global.fetch = async url => {
     const u = new URL(url);
@@ -64,10 +70,10 @@ async function realFixtures() {
   };
   assert.deepStrictEqual(b.errors, []);
   assert.deepStrictEqual(b.stats, {
-    nfl: { games: 5, kalshi: { listed: 8, matched: 5 }, poly: { listed: 5, matched: 5 } },
-    cfb: { games: 8, kalshi: { listed: 10, matched: 8 }, poly: { listed: 8, matched: 8 } },
-    nba: { games: 2, kalshi: { listed: 4, matched: 2 }, poly: { listed: 2, matched: 2 } },
-    cbb: { games: 8, kalshi: { listed: 6, matched: 5 }, poly: { listed: 8, matched: 7 } }, // soccer decoys dropped
+    nfl: { games: 5, models: { espn: 5 }, kalshi: { listed: 8, matched: 5 }, poly: { listed: 5, matched: 5 } },
+    cfb: { games: 8, models: { espn: 8 }, kalshi: { listed: 10, matched: 8 }, poly: { listed: 8, matched: 8 } },
+    nba: { games: 2, models: { espn: 2 }, kalshi: { listed: 4, matched: 2 }, poly: { listed: 2, matched: 2 } },
+    cbb: { games: 8, models: { espn: 7 }, kalshi: { listed: 6, matched: 5 }, poly: { listed: 8, matched: 7 } }, // soccer decoys dropped
   });
   const big = b.games.filter(x => x.league !== 'cbb');
   assert.ok(big.every(x => x.espn), 'every NFL/CFB/NBA fixture game has an ESPN probability');
@@ -188,7 +194,7 @@ async function edgeCases() {
       return reply(p ? { predictor: { awayTeam: { gameProjection: String(p[0]) }, homeTeam: { gameProjection: String(p[1]) } } } : {});
     }
     if (u.host === 'api.elections.kalshi.com') return reply({ markets: kalshi[u.searchParams.get('series_ticker')] || [], cursor: '' });
-    const lg = Object.keys(LEAGUES).find(k => LEAGUES[k].polyTag === u.searchParams.get('tag_id'));
+    const lg = Object.keys(SPORTS).find(k => SPORTS[k].poly.tag === u.searchParams.get('tag_id'));
     return reply(poly[lg] || []);
   };
 
@@ -250,10 +256,45 @@ function nameTable() {
   assert.deepStrictEqual(wrong, []);
 }
 
+/* ---------- 4. plumbing: isolation and caching ---------- */
+
+async function plumbing() {
+  const S = freshServer();
+  const { cached } = require('../lib/util');
+  // cached(): one call per key while fresh, concurrent callers share it, stale value survives an error.
+  let calls = 0;
+  const v1 = await Promise.all([cached('t:a', 50, async () => ++calls), cached('t:a', 50, async () => ++calls)]);
+  assert.deepStrictEqual(v1, [1, 1]);
+  await new Promise(r => setTimeout(r, 60));
+  assert.strictEqual(await cached('t:a', 50, async () => { throw new Error('down'); }), 1, 'stale value on error');
+  await assert.rejects(cached('t:b', 50, async () => { throw new Error('down'); }), /down/, 'no stale value: error surfaces');
+
+  // A model that throws: its sport gets an error line, games and the other model still come through.
+  const { buildBoard } = require('../lib/board');
+  const { MODELS } = require('../lib/models');
+  MODELS.boom = { id: 'boom', label: 'Boom', run: async () => { throw new Error('parser broke'); } };
+  MODELS.half = { id: 'half', label: 'Half', marketDerived: true, run: async (k, sp, games) => new Map(games.map(g => [g.id, { home: 0.5, away: 0.5, source: 'pregame', updated: 'x' }])) };
+  global.fetch = async url => {
+    const u = new URL(url);
+    if (u.pathname.endsWith('/scoreboard')) return reply({ events: [{ id: '9', date: new Date(Date.now() + 3600e3).toISOString(), status: { type: { state: 'pre' } },
+      competitions: [{ competitors: [{ homeAway: 'home', team: { abbreviation: 'A', displayName: 'Aa', location: 'Aa', name: 'X' } }, { homeAway: 'away', team: { abbreviation: 'B', displayName: 'Bb', location: 'Bb', name: 'Y' } }] }] }] });
+    if (u.host === 'api.elections.kalshi.com') return { ok: false, status: 503, text: async () => '' };
+    return reply(u.pathname === '/markets' ? [] : {});
+  };
+  const b = await buildBoard({ t: { label: 'T', kind: 'two', schedule: { src: 'espn', path: 'x/t', daysAhead: 0 }, kalshi: [{ series: 'KXT', slug: 't' }], poly: { prefix: 't', tag: '1' }, models: ['boom', 'half'] } });
+  assert.strictEqual(b.games.length, 1);
+  assert.deepStrictEqual(b.errors.sort(), ['T: Boom unavailable (parser broke)', 'T: couldn’t load Kalshi (HTTP 503 from api.elections.kalshi.com)']);
+  assert.strictEqual(b.games[0].models.half.home, 0.5);
+  assert.strictEqual(b.games[0].models.half.marketDerived, true);
+  assert.ok(!b.games[0].models.boom);
+  void S;
+}
+
 (async () => {
   await section('real ESPN/Kalshi/Polymarket fixtures', realFixtures);
   await section('hand-made edge cases', edgeCases);
   await section('team-name confusion table', nameTable);
+  await section('isolation and caching', plumbing);
   if (failures) { console.error(`${failures} section(s) failed`); process.exit(1); }
   console.log('All checks passed');
 })();
