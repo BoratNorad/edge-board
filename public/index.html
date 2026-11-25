@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Edge Board">
+<meta name="theme-color" content="#E9EDF1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1823" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>Edge Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #E9EDF1;
+  --surface: #FFFFFF;
+  --ink: #13202D;
+  --muted: #5B6878;
+  --line: #D3DAE2;
+  --track: #E3E8EE;
+  --pos: #0B7A55;
+  --pos-soft: #CDEBDD;
+  --neg: #B23A2E;
+  --live: #B87407;
+  --kalshi: #1F6B5C;
+  --poly: #2D4FC4;
+  --cond: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --body: "Barlow", -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0F1823;
+    --surface: #17222F;
+    --ink: #E7ECF2;
+    --muted: #8D9BAC;
+    --line: #273647;
+    --track: #223041;
+    --pos: #3FCB90;
+    --pos-soft: #173C2F;
+    --neg: #F07B6D;
+    --live: #F2B33D;
+    --kalshi: #5CC3AE;
+    --poly: #8EA8FF;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.45 var(--body);
+  padding: 0 0 env(safe-area-inset-bottom, 0px);
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--poly); outline-offset: 2px; }
+
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--bg);
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+h1 {
+  margin: 0; font: 700 34px/1 var(--cond); letter-spacing: -0.01em;
+}
+h1 span { color: var(--pos); }
+.stamp { font-size: 13px; color: var(--muted); text-align: right; }
+.refresh {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+  padding: 4px 12px; font-size: 14px; font-weight: 600; margin-left: 6px; cursor: pointer;
+}
+.refresh[aria-busy="true"] { opacity: .5; }
+
+.seg { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button {
+  flex: 0 0 auto; border: 1px solid var(--line); background: transparent;
+  border-radius: 8px; padding: 5px 12px; font: 600 16px/1.2 var(--cond); cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.seg.views button { font-size: 15px; padding: 4px 10px; border-radius: 999px; }
+
+main { padding: 12px 12px 24px; max-width: 640px; margin: 0 auto; }
+.summary { font-size: 14px; color: var(--muted); margin: 2px 4px 12px; }
+.errors { font-size: 14px; color: var(--neg); margin: 0 4px 12px; }
+
+.bet {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  margin-bottom: 10px; overflow: hidden;
+}
+.bet > button {
+  display: grid; grid-template-columns: minmax(70px, auto) 1fr; gap: 12px; width: 100%;
+  text-align: left; background: none; border: 0; padding: 14px 14px 12px; cursor: pointer;
+}
+.edge { font: 700 36px/0.9 var(--cond); white-space: nowrap; color: var(--pos); font-variant-numeric: tabular-nums; }
+.edge small { display: block; font: 500 13px/1.3 var(--body); color: var(--muted); margin-top: 6px; }
+.pick { font: 600 21px/1.15 var(--cond); }
+.pick .rank { color: var(--muted); font-weight: 500; font-size: 16px; }
+.ctx { font-size: 14px; color: var(--muted); margin-top: 1px; }
+.ctx .live { color: var(--live); font-weight: 600; }
+.nums { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.nums b { font-weight: 600; }
+.venue-k { color: var(--kalshi); font-weight: 600; }
+.venue-p { color: var(--poly); font-weight: 600; }
+
+/* the gap bar: market price vs ESPN probability on one 0–100 track */
+.gapbar { position: relative; height: 10px; background: var(--track); border-radius: 5px; margin-top: 8px; }
+.gapbar .fill { position: absolute; top: 0; bottom: 0; background: var(--pos-soft); border-radius: 5px; }
+.gapbar .mk { position: absolute; top: -3px; width: 3px; height: 16px; border-radius: 2px; transform: translateX(-1.5px); }
+.gapbar .mk.price { background: var(--ink); }
+.gapbar .mk.model { background: var(--pos); }
+
+.sub { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+.detail { display: none; border-top: 1px solid var(--line); padding: 10px 14px 14px; font-size: 14px; }
+.bet.open .detail { display: block; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { font-weight: 500; color: var(--muted); text-align: right; padding: 4px 0; font-size: 13px; }
+th:first-child, td:first-child { text-align: left; }
+td { text-align: right; padding: 6px 0; border-top: 1px solid var(--line); }
+td.best { color: var(--pos); font-weight: 600; }
+.links { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+.links a { color: var(--poly); font-weight: 600; text-decoration: none; }
+
+.empty { text-align: center; padding: 40px 16px; color: var(--muted); }
+.empty strong { display: block; color: var(--ink); font: 600 22px/1.2 var(--cond); margin-bottom: 6px; }
+
+details.settings { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; margin-top: 18px; }
+details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 var(--cond); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.row input[type="number"] { width: 90px; font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); text-align: right; }
+.row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--pos); }
+.row .hint { display: block; font-size: 13px; color: var(--muted); }
+.note { font-size: 13px; color: var(--muted); margin: 18px 4px 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bet.fresh { animation: pulse 900ms ease-out 1; }
+  @keyframes pulse { from { box-shadow: 0 0 0 3px var(--pos-soft); } to { box-shadow: 0 0 0 0 transparent; } }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Edge<span>Board</span></h1>
+    <div class="stamp"><span id="stamp">Loading…</span><button class="refresh" id="refresh" type="button">Refresh</button></div>
+  </div>
+  <div class="seg" id="leagues" role="group" aria-label="League">
+    <button type="button" data-league="all" aria-pressed="true">All</button>
+    <button type="button" data-league="nfl" aria-pressed="false">NFL</button>
+    <button type="button" data-league="cfb" aria-pressed="false">College FB</button>
+    <button type="button" data-league="nba" aria-pressed="false">NBA</button>
+  </div>
+  <div class="seg views" id="views" role="group" aria-label="View">
+    <button type="button" data-view="bets" aria-pressed="true">Best bets</button>
+    <button type="button" data-view="games" aria-pressed="false">All games</button>
+  </div>
+</header>
+
+<main>
+  <p class="summary" id="summary"></p>
+  <p class="errors" id="errors" hidden></p>
+  <div id="list"></div>
+
+  <details class="settings">
+    <summary>Settings</summary>
+    <label class="row"><span>Minimum edge (points)<span class="hint">ESPN % minus your all-in price</span></span><input type="number" id="minEdge" min="0" max="50" step="0.5"></label>
+    <label class="row"><span>Include live games</span><input type="checkbox" id="live"></label>
+    <label class="row"><span>Hide longshots under 10¢</span><input type="checkbox" id="hideLong"></label>
+    <label class="row"><span>Sort by return per $1<span class="hint">Off sorts by edge in points</span></span><input type="checkbox" id="sortRoi"></label>
+    <label class="row"><span>Include Kalshi taker fee<span class="hint">7% × price × (1 − price) per contract</span></span><input type="checkbox" id="kFee"></label>
+    <label class="row"><span>Polymarket fee (% of cost)</span><input type="number" id="pFee" min="0" max="10" step="0.1"></label>
+    <label class="row"><span>Bankroll ($)<span class="hint">Shows a quarter-Kelly stake per bet</span></span><input type="number" id="bankroll" min="0" step="10"></label>
+  </details>
+
+  <p class="note">Edges here mean ESPN’s model disagrees with the market. Markets are usually the sharper of the two, so a big gap is a reason to check injuries, lineups and news before betting, not proof of value. Prices are the best ask at the last refresh and move fast.</p>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const LEAGUE = { nfl: 'NFL', cfb: 'CFB', nba: 'NBA' };
+  const DEFAULTS = { league: 'all', view: 'bets', minEdge: 2, live: true, hideLong: true, sortRoi: true, kFee: true, pFee: 0, bankroll: 0 };
+  let S = { ...DEFAULTS };
+  try { S = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('edgeboard') || '{}') }; } catch (_) {}
+  const save = () => { try { localStorage.setItem('edgeboard', JSON.stringify(S)); } catch (_) {} };
+
+  let data = null;
+  const open = new Set();
+  let seen = new Set();
+  const $ = id => document.getElementById(id);
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = u => (typeof u === 'string' && u.startsWith('https://')) ? u : '';
+  const pct = p => (p * 100).toFixed(1) + '%';
+  const cents = p => {
+    const c = p * 100;
+    return (Math.abs(c - Math.round(c)) < 0.05 ? Math.round(c) : c.toFixed(1)) + '¢';
+  };
+  const money = x => (x < 0 ? '−$' : '$') + Math.abs(x).toFixed(2);
+
+  function when(g) {
+    if (g.state === 'in') return `<span class="live">Live</span> ${esc(g.detail)}`;
+    const d = new Date(g.start);
+    return esc(d.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }));
+  }
+  const teamName = t => (t.rank ? `<span class="rank">${t.rank}</span> ` : '') + esc(t.short || t.name);
+
+  function feeFor(venue, p) {
+    if (venue === 'kalshi') return S.kFee ? 0.07 * p * (1 - p) : 0;
+    return p * (Number(S.pFee) || 0) / 100;
+  }
+
+  function quote(g, side, venue) {
+    const v = g[venue], q0 = g.espn;
+    if (!v || !v[side] || v[side].ask == null || !q0) return null;
+    const p = v[side].ask, q = side === 'home' ? q0.home : 1 - q0.home;
+    const cost = p + feeFor(venue, p), ev = q - cost;
+    return { g, side, venue, p, q, cost, ev, roi: ev / cost, kelly: ev / (1 - cost), info: v[side], link: v.url, ticker: v.ticker };
+  }
+
+  function bets() {
+    const out = [];
+    for (const g of data.games) {
+      if (S.league !== 'all' && g.league !== S.league) continue;
+      if (!S.live && g.state === 'in') continue;
+      for (const side of ['home', 'away']) {
+        const qs = ['kalshi', 'poly'].map(v => quote(g, side, v)).filter(Boolean)
+          .filter(b => !(S.hideLong && b.p < 0.10));
+        if (!qs.length) continue;
+        qs.sort((a, b) => b.roi - a.roi);
+        const best = qs[0];
+        if (best.ev * 100 < (Number(S.minEdge) || 0)) continue;
+        best.alt = qs[1] || null;
+        out.push(best);
+      }
+    }
+    out.sort((a, b) => S.sortRoi ? b.roi - a.roi : b.ev - a.ev);
+    return out;
+  }
+
+  function priceTable(g, highlight) {
+    const cell = (side, venue) => {
+      const v = g[venue] && g[venue][side];
+      if (!v || v.ask == null) return '<td>–</td>';
+      const via = venue === 'kalshi' && v.via === 'no' ? ' (No)' : '';
+      const approx = v.approx ? '≈' : '';
+      const cls = highlight && highlight.side === side && highlight.venue === venue ? ' class="best"' : '';
+      return `<td${cls}>${approx}${cents(v.ask)}${via}</td>`;
+    };
+    const row = side => {
+      const t = g[side], q = g.espn ? (side === 'home' ? g.espn.home : 1 - g.espn.home) : null;
+      return `<tr><td>${teamName(t)}</td><td>${q == null ? '–' : pct(q)}</td>${cell(side, 'kalshi')}${cell(side, 'poly')}</tr>`;
+    };
+    const src = g.espn ? (g.espn.source === 'live' ? 'ESPN live' : 'ESPN') : 'ESPN';
+    const links = [];
+    if (g.kalshi && safeUrl(g.kalshi.url)) links.push(`<a href="${esc(g.kalshi.url)}" target="_blank" rel="noopener">Kalshi${g.kalshi.ticker ? ' (' + esc(g.kalshi.ticker) + ')' : ''}</a>`);
+    if (g.poly && safeUrl(g.poly.url)) links.push(`<a href="${esc(g.poly.url)}" target="_blank" rel="noopener">Polymarket</a>`);
+    return `<table><thead><tr><th>Team</th><th>${src}</th><th>Kalshi</th><th>Poly</th></tr></thead>
+      <tbody>${row('away')}${row('home')}</tbody></table>
+      ${links.length ? `<div class="links">${links.join('')}</div>` : ''}`;
+  }
+
+  function betCard(b) {
+    const g = b.g, t = g[b.side], o = g[b.side === 'home' ? 'away' : 'home'];
+    const key = `${g.id}-${b.side}`;
+    const vClass = b.venue === 'kalshi' ? 'venue-k' : 'venue-p';
+    const vName = b.venue === 'kalshi' ? 'Kalshi' : 'Polymarket';
+    const lo = Math.min(b.cost, b.q) * 100, hi = Math.max(b.cost, b.q) * 100;
+    const stake = S.bankroll > 0 ? ` · ¼ Kelly ${money(S.bankroll * Math.max(0, b.kelly) / 4)}` : '';
+    const alt = b.alt ? ` · ${b.alt.venue === 'kalshi' ? 'Kalshi' : 'Poly'} ${cents(b.alt.cost)} all-in` : '';
+    const via = b.venue === 'kalshi' && b.info.via === 'no' ? ` (buy No on ${esc(o.short || o.name)})` : '';
+    const isNew = seen.size && !seen.has(key);
+    return `<article class="bet${open.has(key) ? ' open' : ''}${isNew ? ' fresh' : ''}" data-key="${esc(key)}">
+      <button type="button" aria-expanded="${open.has(key)}">
+        <div class="edge">+${(b.ev * 100).toFixed(1)}<small>${b.roi >= 0 ? '+' : ''}${(b.roi * 100).toFixed(0)}% per $1</small></div>
+        <div>
+          <div class="pick">${teamName(t)} to win</div>
+          <div class="ctx">${b.side === 'home' ? 'vs' : 'at'} ${teamName(o)} · ${LEAGUE[g.league]} · ${when(g)}</div>
+          <div class="gapbar" aria-hidden="true">
+            <div class="fill" style="left:${lo}%;width:${hi - lo}%"></div>
+            <div class="mk price" style="left:${b.cost * 100}%"></div>
+            <div class="mk model" style="left:${b.q * 100}%"></div>
+          </div>
+          <div class="nums">
+            <span><span class="${vClass}">${vName}</span> <b>${b.info.approx ? '≈' : ''}${cents(b.p)}</b>${via}</span>
+            <span>ESPN <b>${pct(b.q)}</b></span>
+          </div>
+          <div class="sub">All-in ${cents(b.cost)} · EV ${money(b.ev)} per contract${stake}${alt}</div>
+        </div>
+      </button>
+      <div class="detail">${priceTable(g, b)}</div>
+    </article>`;
+  }
+
+  function gameCard(g) {
+    const key = `g-${g.id}`;
+    const has = g.kalshi || g.poly;
+    return `<article class="bet open" data-key="${esc(key)}">
+      <div class="detail" style="border-top:0">
+        <div class="pick" style="margin-bottom:2px">${teamName(g.away)} at ${teamName(g.home)}</div>
+        <div class="ctx" style="margin-bottom:8px">${LEAGUE[g.league]} · ${when(g)}${has ? '' : ' · no market matched'}</div>
+        ${priceTable(g, null)}
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    document.querySelectorAll('#leagues [data-league]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.league === S.league)));
+    document.querySelectorAll('#views [data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === S.view)));
+    if (!data) return;
+
+    const games = data.games.filter(g => S.league === 'all' || g.league === S.league);
+    const nk = games.filter(g => g.kalshi).length, np = games.filter(g => g.poly).length, ne = games.filter(g => g.espn).length;
+    $('summary').textContent = `${games.length} upcoming games: ${ne} with an ESPN probability, ${nk} matched on Kalshi, ${np} on Polymarket.`;
+
+    const errs = data.errors || [];
+    $('errors').hidden = !errs.length;
+    $('errors').textContent = errs.join(' ');
+
+    const list = $('list');
+    if (S.view === 'games') {
+      list.innerHTML = games.length ? games.map(gameCard).join('') :
+        `<div class="empty"><strong>No upcoming games</strong>Nothing on the ESPN schedule for this league in the next few days.</div>`;
+      return;
+    }
+    const bs = bets();
+    list.innerHTML = bs.length ? bs.map(betCard).join('') :
+      `<div class="empty"><strong>No bets clear your filter</strong>Lower the minimum edge in Settings, or check All games to see every price.</div>`;
+    seen = new Set(bs.map(b => `${b.g.id}-${b.side}`));
+  }
+
+  async function load(fresh) {
+    const btn = $('refresh');
+    btn.setAttribute('aria-busy', 'true');
+    try {
+      const r = await fetch('/api/board' + (fresh ? '?fresh=1' : ''), { cache: 'no-store' });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || r.status);
+      data = j;
+      $('stamp').textContent = 'Updated ' + new Date(j.updated).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      render();
+    } catch (e) {
+      $('stamp').textContent = 'Update failed';
+      $('errors').hidden = false;
+      $('errors').textContent = `Couldn’t reach the server (${e.message}). Pull Refresh to try again.`;
+    } finally {
+      btn.removeAttribute('aria-busy');
+    }
+  }
+
+  /* wiring */
+  const pick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.league) S.league = b.dataset.league;
+    if (b.dataset.view) S.view = b.dataset.view;
+    save(); render();
+  };
+  $('leagues').addEventListener('click', pick);
+  $('views').addEventListener('click', pick);
+  $('list').addEventListener('click', e => {
+    const b = e.target.closest('.bet > button'); if (!b) return;
+    const card = b.parentElement, key = card.dataset.key;
+    open.has(key) ? open.delete(key) : open.add(key);
+    card.classList.toggle('open');
+    b.setAttribute('aria-expanded', String(open.has(key)));
+  });
+  $('refresh').addEventListener('click', () => load(true));
+
+  const bind = (id, kind) => {
+    const el = $(id);
+    if (kind === 'check') el.checked = !!S[id]; else el.value = S[id];
+    el.addEventListener('input', () => { S[id] = kind === 'check' ? el.checked : Number(el.value); save(); render(); });
+  };
+  bind('minEdge'); bind('pFee'); bind('bankroll');
+  bind('live', 'check'); bind('hideLong', 'check'); bind('sortRoi', 'check'); bind('kFee', 'check');
+
+  render();
+  load(false);
+  setInterval(() => { if (document.visibilityState === 'visible') load(false); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(false); });
+})();
+</script>
+</body>
+</html>

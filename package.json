@@ -1,0 +1,9 @@
+{
+  "name": "edge-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kalshi and Polymarket prices vs ESPN win probability for NFL, college football and NBA",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test/mock-test.js" },
+  "engines": { "node": ">=18" }
+}

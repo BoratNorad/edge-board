@@ -1,0 +1,68 @@
+{
+ "401909314": {
+  "winprobability": [
+   {
+    "homeWinPercentage": 0.001,
+    "tiePercentage": 0,
+    "playId": "401909314664"
+   },
+   {
+    "homeWinPercentage": 0,
+    "tiePercentage": 0,
+    "playId": "401909314665"
+   },
+   {
+    "homeWinPercentage": 0,
+    "tiePercentage": 0,
+    "playId": "401909314666"
+   }
+  ],
+  "header": {
+   "id": "401909314"
+  }
+ },
+ "401909315": {
+  "winprobability": [
+   {
+    "homeWinPercentage": 0.002,
+    "tiePercentage": 0,
+    "playId": "401909315703"
+   },
+   {
+    "homeWinPercentage": 0.001,
+    "tiePercentage": 0,
+    "playId": "401909315704"
+   },
+   {
+    "homeWinPercentage": 0.001,
+    "tiePercentage": 0,
+    "playId": "401909315706"
+   }
+  ],
+  "header": {
+   "id": "401909315"
+  }
+ },
+ "401909316": {
+  "winprobability": [
+   {
+    "homeWinPercentage": 0.514,
+    "tiePercentage": 0,
+    "playId": "40190931698"
+   },
+   {
+    "homeWinPercentage": 0.514,
+    "tiePercentage": 0,
+    "playId": "40190931699"
+   },
+   {
+    "homeWinPercentage": 0.537,
+    "tiePercentage": 0,
+    "playId": "401909316100"
+   }
+  ],
+  "header": {
+   "id": "401909316"
+  }
+ }
+}

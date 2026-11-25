@@ -1,0 +1,87 @@
+{
+ "401873088": {
+  "predictor": {
+   "header": "Matchup Predictor",
+   "homeTeam": {
+    "id": "11",
+    "gameProjection": "52.8"
+   },
+   "awayTeam": {
+    "id": "19",
+    "gameProjection": "46.9"
+   }
+  },
+  "winprobability": [],
+  "header": {
+   "id": "401873088"
+  }
+ },
+ "401873089": {
+  "predictor": {
+   "header": "Matchup Predictor",
+   "homeTeam": {
+    "id": "15",
+    "gameProjection": "30.4"
+   },
+   "awayTeam": {
+    "id": "20",
+    "gameProjection": "69.3"
+   }
+  },
+  "winprobability": [],
+  "header": {
+   "id": "401873089"
+  }
+ },
+ "401873090": {
+  "predictor": {
+   "header": "Matchup Predictor",
+   "homeTeam": {
+    "id": "30",
+    "gameProjection": "89.4"
+   },
+   "awayTeam": {
+    "id": "10",
+    "gameProjection": "10.6"
+   }
+  },
+  "winprobability": [],
+  "header": {
+   "id": "401873090"
+  }
+ },
+ "401873092": {
+  "predictor": {
+   "header": "Matchup Predictor",
+   "homeTeam": {
+    "id": "22",
+    "gameProjection": "37.2"
+   },
+   "awayTeam": {
+    "id": "28",
+    "gameProjection": "62.6"
+   }
+  },
+  "winprobability": [],
+  "header": {
+   "id": "401873092"
+  }
+ },
+ "401873093": {
+  "predictor": {
+   "header": "Matchup Predictor",
+   "homeTeam": {
+    "id": "24",
+    "gameProjection": "59.3"
+   },
+   "awayTeam": {
+    "id": "17",
+    "gameProjection": "40.4"
+   }
+  },
+  "winprobability": [],
+  "header": {
+   "id": "401873093"
+  }
+ }
+}

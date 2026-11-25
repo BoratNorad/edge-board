@@ -1,0 +1,1362 @@
+{
+ "leagues": [
+  {
+   "id": "23",
+   "uid": "s:20~l:23",
+   "name": "NCAA - Football",
+   "abbreviation": "NCAAF",
+   "midsizeName": "NCAA Football",
+   "slug": "college-football",
+   "season": {
+    "year": 2026,
+    "startDate": "2026-02-01T08:00Z",
+    "endDate": "2027-01-28T07:59Z",
+    "displayName": "2026",
+    "type": {
+     "id": "2",
+     "type": 2,
+     "name": "Regular Season",
+     "abbreviation": "reg"
+    }
+   },
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_Football.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "lastUpdated": "2026-09-17T20:36Z"
+    },
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_Football.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "dark"
+     ],
+     "lastUpdated": "2026-09-17T20:36Z"
+    }
+   ],
+   "calendarType": "list",
+   "calendarIsWhitelist": true,
+   "calendarStartDate": "2026-02-01T08:00Z",
+   "calendarEndDate": "2027-01-28T07:59Z",
+   "calendar": [
+    {
+     "label": "Regular Season",
+     "value": "2",
+     "startDate": "2026-08-22T07:00Z",
+     "endDate": "2026-12-13T07:59Z",
+     "entries": [
+      {
+       "label": "Week 1",
+       "alternateLabel": "Week 1",
+       "detail": "Aug 22-Sep 7",
+       "value": "1",
+       "startDate": "2026-08-22T07:00Z",
+       "endDate": "2026-09-08T06:59Z"
+      },
+      {
+       "label": "Week 2",
+       "alternateLabel": "Week 2",
+       "detail": "Sep 8-13",
+       "value": "2",
+       "startDate": "2026-09-08T07:00Z",
+       "endDate": "2026-09-14T06:59Z"
+      },
+      {
+       "label": "Week 3",
+       "alternateLabel": "Week 3",
+       "detail": "Sep 14-20",
+       "value": "3",
+       "startDate": "2026-09-14T07:00Z",
+       "endDate": "2026-09-21T06:59Z"
+      },
+      {
+       "label": "Week 4",
+       "alternateLabel": "Week 4",
+       "detail": "Sep 21-27",
+       "value": "4",
+       "startDate": "2026-09-21T07:00Z",
+       "endDate": "2026-09-28T06:59Z"
+      },
+      {
+       "label": "Week 5",
+       "alternateLabel": "Week 5",
+       "detail": "Sep 28-Oct 4",
+       "value": "5",
+       "startDate": "2026-09-28T07:00Z",
+       "endDate": "2026-10-05T06:59Z"
+      },
+      {
+       "label": "Week 6",
+       "alternateLabel": "Week 6",
+       "detail": "Oct 5-11",
+       "value": "6",
+       "startDate": "2026-10-05T07:00Z",
+       "endDate": "2026-10-12T06:59Z"
+      },
+      {
+       "label": "Week 7",
+       "alternateLabel": "Week 7",
+       "detail": "Oct 12-18",
+       "value": "7",
+       "startDate": "2026-10-12T07:00Z",
+       "endDate": "2026-10-19T06:59Z"
+      },
+      {
+       "label": "Week 8",
+       "alternateLabel": "Week 8",
+       "detail": "Oct 19-25",
+       "value": "8",
+       "startDate": "2026-10-19T07:00Z",
+       "endDate": "2026-10-26T06:59Z"
+      },
+      {
+       "label": "Week 9",
+       "alternateLabel": "Week 9",
+       "detail": "Oct 26-Nov 1",
+       "value": "9",
+       "startDate": "2026-10-26T07:00Z",
+       "endDate": "2026-11-02T07:59Z"
+      },
+      {
+       "label": "Week 10",
+       "alternateLabel": "Week 10",
+       "detail": "Nov 2-8",
+       "value": "10",
+       "startDate": "2026-11-02T08:00Z",
+       "endDate": "2026-11-09T07:59Z"
+      },
+      {
+       "label": "Week 11",
+       "alternateLabel": "Week 11",
+       "detail": "Nov 9-15",
+       "value": "11",
+       "startDate": "2026-11-09T08:00Z",
+       "endDate": "2026-11-16T07:59Z"
+      },
+      {
+       "label": "Week 12",
+       "alternateLabel": "Week 12",
+       "detail": "Nov 16-22",
+       "value": "12",
+       "startDate": "2026-11-16T08:00Z",
+       "endDate": "2026-11-23T07:59Z"
+      },
+      {
+       "label": "Week 13",
+       "alternateLabel": "Week 13",
+       "detail": "Nov 23-29",
+       "value": "13",
+       "startDate": "2026-11-23T08:00Z",
+       "endDate": "2026-11-30T07:59Z"
+      },
+      {
+       "label": "Week 14",
+       "alternateLabel": "Week 14",
+       "detail": "Nov 30-Dec 6",
+       "value": "14",
+       "startDate": "2026-11-30T08:00Z",
+       "endDate": "2026-12-07T07:59Z"
+      },
+      {
+       "label": "Week 15",
+       "alternateLabel": "Week 15",
+       "detail": "Dec 7-12",
+       "value": "15",
+       "startDate": "2026-12-07T08:00Z",
+       "endDate": "2026-12-13T07:59Z"
+      }
+     ]
+    },
+    {
+     "label": "Postseason",
+     "value": "3",
+     "startDate": "2026-12-13T08:00Z",
+     "endDate": "2027-01-28T07:59Z",
+     "entries": [
+      {
+       "label": "Bowls",
+       "alternateLabel": "Bowls",
+       "detail": "Dec 13-Jan 27",
+       "value": "1",
+       "startDate": "2026-12-13T08:00Z",
+       "endDate": "2027-01-28T07:59Z"
+      },
+      {
+       "label": "CFP",
+       "alternateLabel": "CFP",
+       "detail": "Dec 18-Jan 28",
+       "value": "999",
+       "startDate": "2026-12-18T08:00Z",
+       "endDate": "2027-01-28T07:59Z"
+      }
+     ]
+    },
+    {
+     "label": "Off Season",
+     "value": "4",
+     "startDate": "2027-01-28T08:00Z",
+     "endDate": "2027-02-01T07:59Z",
+     "entries": [
+      {
+       "label": "All-Star",
+       "alternateLabel": "All-Star",
+       "detail": "Jan 28-31",
+       "value": "1",
+       "startDate": "2027-01-28T08:00Z",
+       "endDate": "2027-02-01T07:59Z"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "groups": [
+  "80"
+ ],
+ "events": [
+  {
+   "id": "401858311",
+   "uid": "s:20~l:23~e:401858311",
+   "date": "2026-11-28T17:00Z",
+   "name": "Boston College Eagles at Miami Hurricanes",
+   "shortName": "BC @ MIA",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "week": {
+    "number": 13
+   },
+   "competitions": [
+    {
+     "id": "401858311",
+     "uid": "s:20~l:23~e:401858311~c:401858311",
+     "date": "2026-11-28T17:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "dateValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": true,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "3948",
+      "fullName": "Hard Rock Stadium",
+      "address": {
+       "city": "Miami Gardens",
+       "state": "FL",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "2390",
+       "uid": "s:20~l:23~t:2390",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "2390",
+        "uid": "s:20~l:23~t:2390",
+        "location": "Miami",
+        "name": "Hurricanes",
+        "abbreviation": "MIA",
+        "displayName": "Miami Hurricanes",
+        "shortDisplayName": "Miami",
+        "color": "f47423",
+        "alternateColor": "035131",
+        "isActive": true,
+        "venue": {
+         "id": "3948"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2390.png",
+        "conferenceId": "1"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 7
+       }
+      },
+      {
+       "id": "103",
+       "uid": "s:20~l:23~t:103",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "103",
+        "uid": "s:20~l:23~t:103",
+        "location": "Boston College",
+        "name": "Eagles",
+        "abbreviation": "BC",
+        "displayName": "Boston College Eagles",
+        "shortDisplayName": "Boston College",
+        "color": "8c2232",
+        "alternateColor": "dbcca6",
+        "isActive": true,
+        "venue": {
+         "id": "3615"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/103.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/103.png",
+        "conferenceId": "1"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 12:00 PM EST",
+       "shortDetail": "11/28 - 12:00 PM EST"
+      }
+     },
+     "groups": {
+      "id": "1",
+      "name": "Atlantic Coast Conference",
+      "shortName": "ACC",
+      "isConference": true
+     },
+     "startDate": "2026-11-28T17:00Z",
+     "broadcast": "ESPN"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 12:00 PM EST",
+     "shortDetail": "11/28 - 12:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401858540",
+   "uid": "s:20~l:23~e:401858540",
+   "date": "2026-11-28T17:00Z",
+   "name": "Michigan Wolverines at Ohio State Buckeyes",
+   "shortName": "MICH @ OSU",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "week": {
+    "number": 13
+   },
+   "competitions": [
+    {
+     "id": "401858540",
+     "uid": "s:20~l:23~e:401858540~c:401858540",
+     "date": "2026-11-28T17:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "dateValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": true,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "3861",
+      "fullName": "Ohio Stadium",
+      "address": {
+       "city": "Columbus",
+       "state": "OH",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "194",
+       "uid": "s:20~l:23~t:194",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "194",
+        "uid": "s:20~l:23~t:194",
+        "location": "Ohio State",
+        "name": "Buckeyes",
+        "abbreviation": "OSU",
+        "displayName": "Ohio State Buckeyes",
+        "shortDisplayName": "Ohio State",
+        "color": "ba0c2f",
+        "alternateColor": "a8adb4",
+        "isActive": true,
+        "venue": {
+         "id": "3861"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/194.png",
+        "conferenceId": "5"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 21
+       }
+      },
+      {
+       "id": "130",
+       "uid": "s:20~l:23~t:130",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "130",
+        "uid": "s:20~l:23~t:130",
+        "location": "Michigan",
+        "name": "Wolverines",
+        "abbreviation": "MICH",
+        "displayName": "Michigan Wolverines",
+        "shortDisplayName": "Michigan",
+        "color": "00274c",
+        "alternateColor": "ffcb05",
+        "isActive": true,
+        "venue": {
+         "id": "3558"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/130.png",
+        "conferenceId": "5"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 12:00 PM EST",
+       "shortDetail": "11/28 - 12:00 PM EST"
+      }
+     },
+     "groups": {
+      "id": "5",
+      "name": "Big Ten Conference",
+      "shortName": "Big Ten",
+      "isConference": true
+     },
+     "startDate": "2026-11-28T17:00Z",
+     "broadcast": "Fox"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 12:00 PM EST",
+     "shortDetail": "11/28 - 12:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401869954",
+   "uid": "s:20~l:23~e:401869954",
+   "date": "2026-11-28T17:00Z",
+   "name": "Louisiana Tech Bulldogs at Georgia Southern Eagles",
+   "shortName": "LT @ GASO",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "week": {
+    "number": 13
+   },
+   "competitions": [
+    {
+     "id": "401869954",
+     "uid": "s:20~l:23~e:401869954~c:401869954",
+     "date": "2026-11-28T17:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "dateValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": true,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "3608",
+      "fullName": "Allen E. Paulson Stadium",
+      "address": {
+       "city": "Statesboro",
+       "state": "GA",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "290",
+       "uid": "s:20~l:23~t:290",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "290",
+        "uid": "s:20~l:23~t:290",
+        "location": "Georgia Southern",
+        "name": "Eagles",
+        "abbreviation": "GASO",
+        "displayName": "Georgia Southern Eagles",
+        "shortDisplayName": "GA Southern",
+        "color": "041e42",
+        "alternateColor": "a3aaae",
+        "isActive": true,
+        "venue": {
+         "id": "3608"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/290.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/290.png",
+        "conferenceId": "37"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "2348",
+       "uid": "s:20~l:23~t:2348",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "2348",
+        "uid": "s:20~l:23~t:2348",
+        "location": "Louisiana Tech",
+        "name": "Bulldogs",
+        "abbreviation": "LT",
+        "displayName": "Louisiana Tech Bulldogs",
+        "shortDisplayName": "Louisiana Tech",
+        "color": "003087",
+        "alternateColor": "cb333b",
+        "isActive": true,
+        "venue": {
+         "id": "3776"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2348.png",
+        "conferenceId": "37"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 12:00 PM EST",
+       "shortDetail": "11/28 - 12:00 PM EST"
+      }
+     },
+     "groups": {
+      "id": "37",
+      "name": "Sun Belt Conference",
+      "shortName": "Sun Belt",
+      "isConference": true
+     },
+     "startDate": "2026-11-28T17:00Z",
+     "broadcast": "ESPNU"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 12:00 PM EST",
+     "shortDetail": "11/28 - 12:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401871102",
+   "uid": "s:20~l:23~e:401871102",
+   "date": "2026-11-28T18:00Z",
+   "name": "Marshall Thundering Herd at UL Monroe Warhawks",
+   "shortName": "MRSH @ ULM",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "week": {
+    "number": 13
+   },
+   "competitions": [
+    {
+     "id": "401871102",
+     "uid": "s:20~l:23~e:401871102~c:401871102",
+     "date": "2026-11-28T18:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "dateValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": true,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "3817",
+      "fullName": "Malone Stadium",
+      "address": {
+       "city": "Monroe",
+       "state": "LA",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "2433",
+       "uid": "s:20~l:23~t:2433",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "2433",
+        "uid": "s:20~l:23~t:2433",
+        "location": "UL Monroe",
+        "name": "Warhawks",
+        "abbreviation": "ULM",
+        "displayName": "UL Monroe Warhawks",
+        "shortDisplayName": "UL Monroe",
+        "color": "840029",
+        "alternateColor": "fdb913",
+        "isActive": true,
+        "venue": {
+         "id": "3817"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2433.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2433.png",
+        "conferenceId": "37"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "276",
+       "uid": "s:20~l:23~t:276",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "276",
+        "uid": "s:20~l:23~t:276",
+        "location": "Marshall",
+        "name": "Thundering Herd",
+        "abbreviation": "MRSH",
+        "displayName": "Marshall Thundering Herd",
+        "shortDisplayName": "Marshall",
+        "color": "00b140",
+        "alternateColor": "000000",
+        "isActive": true,
+        "venue": {
+         "id": "3775"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/276.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/276.png",
+        "conferenceId": "37"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 1:00 PM EST",
+       "shortDetail": "11/28 - 1:00 PM EST"
+      }
+     },
+     "groups": {
+      "id": "37",
+      "name": "Sun Belt Conference",
+      "shortName": "Sun Belt",
+      "isConference": true
+     },
+     "startDate": "2026-11-28T18:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 1:00 PM EST",
+     "shortDetail": "11/28 - 1:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401856878",
+   "uid": "s:20~l:23~e:401856878",
+   "date": "2026-11-28T19:00Z",
+   "name": "Kansas State Wildcats at Iowa State Cyclones",
+   "shortName": "KSU @ ISU",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "week": {
+    "number": 13
+   },
+   "competitions": [
+    {
+     "id": "401856878",
+     "uid": "s:20~l:23~e:401856878~c:401856878",
+     "date": "2026-11-28T19:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "dateValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": true,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "3772",
+      "fullName": "Jack Trice Stadium",
+      "address": {
+       "city": "Ames",
+       "state": "IA",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "66",
+       "uid": "s:20~l:23~t:66",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "66",
+        "uid": "s:20~l:23~t:66",
+        "location": "Iowa State",
+        "name": "Cyclones",
+        "abbreviation": "ISU",
+        "displayName": "Iowa State Cyclones",
+        "shortDisplayName": "Iowa State",
+        "color": "ae192d",
+        "alternateColor": "ffc72a",
+        "isActive": true,
+        "venue": {
+         "id": "3772"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/66.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/66.png",
+        "conferenceId": "4"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "2306",
+       "uid": "s:20~l:23~t:2306",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "2306",
+        "uid": "s:20~l:23~t:2306",
+        "location": "Kansas State",
+        "name": "Wildcats",
+        "abbreviation": "KSU",
+        "displayName": "Kansas State Wildcats",
+        "shortDisplayName": "Kansas St",
+        "color": "330a57",
+        "alternateColor": "e2e3e4",
+        "isActive": true,
+        "venue": {
+         "id": "3636"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2306.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2306.png",
+        "conferenceId": "4"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 2:00 PM EST",
+       "shortDetail": "11/28 - 2:00 PM EST"
+      }
+     },
+     "groups": {
+      "id": "4",
+      "name": "Big 12 Conference",
+      "shortName": "Big 12",
+      "isConference": true
+     },
+     "startDate": "2026-11-28T19:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 2:00 PM EST",
+     "shortDetail": "11/28 - 2:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401869959",
+   "uid": "s:20~l:23~e:401869959",
+   "date": "2026-11-28T19:00Z",
+   "name": "Louisiana Ragin' Cajuns at Georgia State Panthers",
+   "shortName": "UL @ GAST",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "week": {
+    "number": 13
+   },
+   "competitions": [
+    {
+     "id": "401869959",
+     "uid": "s:20~l:23~e:401869959~c:401869959",
+     "date": "2026-11-28T19:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "dateValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": true,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "4246",
+      "fullName": "Center Parc Stadium",
+      "address": {
+       "city": "Atlanta",
+       "state": "GA",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "2247",
+       "uid": "s:20~l:23~t:2247",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "2247",
+        "uid": "s:20~l:23~t:2247",
+        "location": "Georgia State",
+        "name": "Panthers",
+        "abbreviation": "GAST",
+        "displayName": "Georgia State Panthers",
+        "shortDisplayName": "Georgia St",
+        "color": "0039a6",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "venue": {
+         "id": "4246"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2247.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2247.png",
+        "conferenceId": "37"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "309",
+       "uid": "s:20~l:23~t:309",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "309",
+        "uid": "s:20~l:23~t:309",
+        "location": "Louisiana",
+        "name": "Ragin' Cajuns",
+        "abbreviation": "UL",
+        "displayName": "Louisiana Ragin' Cajuns",
+        "shortDisplayName": "Louisiana",
+        "color": "ce181e",
+        "alternateColor": "000000",
+        "isActive": true,
+        "venue": {
+         "id": "3666"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/309.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/309.png",
+        "conferenceId": "37"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 2:00 PM EST",
+       "shortDetail": "11/28 - 2:00 PM EST"
+      }
+     },
+     "groups": {
+      "id": "37",
+      "name": "Sun Belt Conference",
+      "shortName": "Sun Belt",
+      "isConference": true
+     },
+     "startDate": "2026-11-28T19:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 2:00 PM EST",
+     "shortDetail": "11/28 - 2:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401858542",
+   "uid": "s:20~l:23~e:401858542",
+   "date": "2026-11-28T21:15Z",
+   "name": "Michigan State Spartans at Rutgers Scarlet Knights",
+   "shortName": "MSU @ RUTG",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "week": {
+    "number": 13
+   },
+   "competitions": [
+    {
+     "id": "401858542",
+     "uid": "s:20~l:23~e:401858542~c:401858542",
+     "date": "2026-11-28T21:15Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "dateValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": true,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "6577",
+      "fullName": "SHI Stadium",
+      "address": {
+       "city": "Piscataway",
+       "state": "NJ",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "164",
+       "uid": "s:20~l:23~t:164",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "164",
+        "uid": "s:20~l:23~t:164",
+        "location": "Rutgers",
+        "name": "Scarlet Knights",
+        "abbreviation": "RUTG",
+        "displayName": "Rutgers Scarlet Knights",
+        "shortDisplayName": "Rutgers",
+        "color": "ce0e2d",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "venue": {
+         "id": "3754"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/164.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/164.png",
+        "conferenceId": "5"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "127",
+       "uid": "s:20~l:23~t:127",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "127",
+        "uid": "s:20~l:23~t:127",
+        "location": "Michigan State",
+        "name": "Spartans",
+        "abbreviation": "MSU",
+        "displayName": "Michigan State Spartans",
+        "shortDisplayName": "Michigan St",
+        "color": "173f35",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "venue": {
+         "id": "3936"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/127.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/127.png",
+        "conferenceId": "5"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 4:15 PM EST",
+       "shortDetail": "11/28 - 4:15 PM EST"
+      }
+     },
+     "groups": {
+      "id": "5",
+      "name": "Big Ten Conference",
+      "shortName": "Big Ten",
+      "isConference": true
+     },
+     "startDate": "2026-11-28T21:15Z",
+     "broadcast": "BTN"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 4:15 PM EST",
+     "shortDetail": "11/28 - 4:15 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401856877",
+   "uid": "s:20~l:23~e:401856877",
+   "date": "2026-11-28T23:15Z",
+   "name": "Kansas Jayhawks at Oklahoma State Cowboys",
+   "shortName": "KU @ OKST",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "week": {
+    "number": 13
+   },
+   "competitions": [
+    {
+     "id": "401856877",
+     "uid": "s:20~l:23~e:401856877~c:401856877",
+     "date": "2026-11-28T23:15Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "dateValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": true,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "3646",
+      "fullName": "Boone Pickens Stadium",
+      "address": {
+       "city": "Stillwater",
+       "state": "OK",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "197",
+       "uid": "s:20~l:23~t:197",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "197",
+        "uid": "s:20~l:23~t:197",
+        "location": "Oklahoma State",
+        "name": "Cowboys",
+        "abbreviation": "OKST",
+        "displayName": "Oklahoma State Cowboys",
+        "shortDisplayName": "Oklahoma St",
+        "color": "fe5c00",
+        "alternateColor": "000000",
+        "isActive": true,
+        "venue": {
+         "id": "3646"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/197.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/197.png",
+        "conferenceId": "4"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "2305",
+       "uid": "s:20~l:23~t:2305",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "2305",
+        "uid": "s:20~l:23~t:2305",
+        "location": "Kansas",
+        "name": "Jayhawks",
+        "abbreviation": "KU",
+        "displayName": "Kansas Jayhawks",
+        "shortDisplayName": "Kansas",
+        "color": "0051ba",
+        "alternateColor": "e8000d",
+        "isActive": true,
+        "venue": {
+         "id": "3833"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2305.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2305.png",
+        "conferenceId": "4"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 6:15 PM EST",
+       "shortDetail": "11/28 - 6:15 PM EST"
+      }
+     },
+     "groups": {
+      "id": "4",
+      "name": "Big 12 Conference",
+      "shortName": "Big 12",
+      "isConference": true
+     },
+     "startDate": "2026-11-28T23:15Z",
+     "broadcast": "ESPN2"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 6:15 PM EST",
+     "shortDetail": "11/28 - 6:15 PM EST"
+    }
+   }
+  }
+ ],
+ "provider": {
+  "id": "100",
+  "name": "DraftKings",
+  "priority": 1,
+  "logos": [
+   {
+    "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+    "rel": [
+     "light"
+    ]
+   },
+   {
+    "href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
+    "rel": [
+     "dark"
+    ]
+   }
+  ],
+  "displayName": "DraftKings"
+ },
+ "week": {
+  "number": 13
+ }
+}
