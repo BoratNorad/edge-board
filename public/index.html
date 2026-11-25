@@ -78,14 +78,15 @@ h1 span { color: var(--pos); }
 }
 .refresh[aria-busy="true"] { opacity: .5; }
 
-.seg { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
-.seg::-webkit-scrollbar { display: none; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.seg[hidden] { display: none; }
 .seg button {
   flex: 0 0 auto; border: 1px solid var(--line); background: transparent;
   border-radius: 8px; padding: 5px 12px; font: 600 16px/1.2 var(--cond); cursor: pointer;
 }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .seg.views button { font-size: 15px; padding: 4px 10px; border-radius: 999px; }
+.seg.sub button { font-size: 15px; padding: 3px 10px; }
 
 main { padding: 12px 12px 24px; max-width: 640px; margin: 0 auto; }
 .summary { font-size: 14px; color: var(--muted); margin: 2px 4px 12px; }
@@ -110,7 +111,7 @@ main { padding: 12px 12px 24px; max-width: 640px; margin: 0 auto; }
 .venue-k { color: var(--kalshi); font-weight: 600; }
 .venue-p { color: var(--poly); font-weight: 600; }
 
-/* the gap bar: market price vs ESPN probability on one 0–100 track */
+/* the gap bar: market price vs model probability on one 0–100 track */
 .gapbar { position: relative; height: 10px; background: var(--track); border-radius: 5px; margin-top: 8px; }
 .gapbar .fill { position: absolute; top: 0; bottom: 0; background: var(--pos-soft); border-radius: 5px; }
 .gapbar .mk { position: absolute; top: -3px; width: 3px; height: 16px; border-radius: 2px; transform: translateX(-1.5px); }
@@ -126,6 +127,12 @@ th { font-weight: 500; color: var(--muted); text-align: right; padding: 4px 0; f
 th:first-child, td:first-child { text-align: left; }
 td { text-align: right; padding: 6px 0; border-top: 1px solid var(--line); }
 td.best { color: var(--pos); font-weight: 600; }
+td.chosen { font-weight: 600; }
+th + th, td + td { padding-left: 8px; }
+.scroll { overflow-x: auto; }
+.livetag { color: var(--live); font-weight: 600; }
+sup { font-size: 0.7em; line-height: 0; }
+.foot { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
 .links { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
 .links a { color: var(--poly); font-weight: 600; text-decoration: none; }
 
@@ -138,6 +145,10 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
 .row input[type="number"] { width: 90px; font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); text-align: right; }
 .row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--pos); }
 .row .hint { display: block; font-size: 13px; color: var(--muted); }
+.row select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); max-width: 48%; }
+.models { font-size: 13px; color: var(--muted); margin: 0; padding: 10px 0 12px 18px; border-top: 1px solid var(--line); }
+.models li { margin: 2px 0; }
+.models b { color: var(--ink); font-weight: 600; }
 .note { font-size: 13px; color: var(--muted); margin: 18px 4px 0; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -152,13 +163,8 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
     <h1>Edge<span>Board</span></h1>
     <div class="stamp"><span id="stamp">Loading…</span><button class="refresh" id="refresh" type="button">Refresh</button></div>
   </div>
-  <div class="seg" id="leagues" role="group" aria-label="League">
-    <button type="button" data-league="all" aria-pressed="true">All</button>
-    <button type="button" data-league="nfl" aria-pressed="false">NFL</button>
-    <button type="button" data-league="cfb" aria-pressed="false">College FB</button>
-    <button type="button" data-league="nba" aria-pressed="false">NBA</button>
-    <button type="button" data-league="cbb" aria-pressed="false">College BB</button>
-  </div>
+  <div class="seg" id="leagues" role="group" aria-label="Sport"></div>
+  <div class="seg sub" id="subleagues" role="group" aria-label="League" hidden></div>
   <div class="seg views" id="views" role="group" aria-label="View">
     <button type="button" data-view="bets" aria-pressed="true">Best bets</button>
     <button type="button" data-view="games" aria-pressed="false">All games</button>
@@ -172,26 +178,35 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
 
   <details class="settings">
     <summary>Settings</summary>
-    <label class="row"><span>Minimum edge (points)<span class="hint">ESPN % minus your all-in price</span></span><input type="number" id="minEdge" min="0" max="50" step="0.5"></label>
+    <label class="row"><span>Minimum edge (points)<span class="hint">Model % minus your all-in price</span></span><input type="number" id="minEdge" min="0" max="50" step="0.5"></label>
     <label class="row"><span>Include live games</span><input type="checkbox" id="live"></label>
     <label class="row"><span>Hide longshots under 10¢</span><input type="checkbox" id="hideLong"></label>
     <label class="row"><span>Sort by return per $1<span class="hint">Off sorts by edge in points</span></span><input type="checkbox" id="sortRoi"></label>
     <label class="row"><span>Include Kalshi taker fee<span class="hint">7% × price × (1 − price) per contract</span></span><input type="checkbox" id="kFee"></label>
     <label class="row"><span>Polymarket fee (% of cost)</span><input type="number" id="pFee" min="0" max="10" step="0.1"></label>
     <label class="row"><span>Bankroll ($)<span class="hint">Shows a quarter-Kelly stake per bet</span></span><input type="number" id="bankroll" min="0" step="10"></label>
+    <div id="modelRows"></div>
+    <ul class="models" id="modelList"></ul>
   </details>
 
-  <p class="note">Edges here mean ESPN’s model disagrees with the market. Markets are usually the sharper of the two, so a big gap is a reason to check injuries, lineups and news before betting, not proof of value. Prices are the best ask at the last refresh and move fast.</p>
+  <p class="note">Edges here mean a model disagrees with the market. “Edge Board” models are our own simple ones (Elo for hockey, an xG model for soccer), so expect them to disagree more often than the published models. Markets are usually the sharper of the two, so a big gap is a reason to check injuries, lineups and news before betting, not proof of value. Prices are the best ask at the last refresh and move fast.</p>
 </main>
 
 <script src="/ev.js"></script>
 <script>
 (() => {
   'use strict';
-  const LEAGUE = { nfl: 'NFL', cfb: 'CFB', nba: 'NBA', cbb: 'CBB' };
-  const DEFAULTS = { league: 'all', view: 'bets', minEdge: 2, live: true, hideLong: true, sortRoi: true, kFee: true, pFee: 0, bankroll: 0 };
+  // Filter chips: single sports, or groups that open a second row with their leagues.
+  const CHIPS = [
+    { key: 'all', label: 'All' }, { key: 'nfl', label: 'NFL' }, { key: 'cfb', label: 'College FB' }, { key: 'nba', label: 'NBA' },
+    { key: 'cbb', label: 'College BB' }, { key: 'nhl', label: 'NHL' },
+    { key: 'soccer', label: 'Soccer', sports: ['epl', 'laliga', 'bundesliga', 'seriea', 'ligue1', 'mls'] },
+    { key: 'tennis', label: 'Tennis', sports: ['atp', 'wta'] },
+  ];
+  const DEFAULTS = { league: 'all', view: 'bets', minEdge: 2, live: true, hideLong: true, sortRoi: true, kFee: true, pFee: 0, bankroll: 0, models: {} };
   let S = { ...DEFAULTS };
   try { S = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('edgeboard') || '{}') }; } catch (_) {}
+  if (!S.models || typeof S.models !== 'object') S.models = {};
   const save = () => { try { localStorage.setItem('edgeboard', JSON.stringify(S)); } catch (_) {} };
 
   let data = null;
@@ -208,27 +223,55 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
   };
   const money = x => (x < 0 ? '−$' : '$') + Math.abs(x).toFixed(2);
 
+  const sportLabel = k => (data && data.sports && data.sports[k] && data.sports[k].label) || String(k).toUpperCase();
+  const chipOf = k => CHIPS.find(c => c.key === k);
+  const groupOf = k => CHIPS.find(c => c.sports && c.sports.includes(k));
+  const inFilter = g => {
+    if (S.league === 'all' || g.league === S.league) return true;
+    const c = chipOf(S.league);
+    return !!(c && c.sports && c.sports.includes(g.league));
+  };
+  const modelInfo = id => (data && data.models && data.models[id]) || { label: id };
+  const modelName = id => modelInfo(id).label;
+  const derived = id => !!modelInfo(id).marketDerived;
+
   function when(g) {
-    if (g.state === 'in') return `<span class="live">Live</span> ${esc(g.detail)}`;
+    if (g.state === 'in') return g.versus ? `<span class="live">Started</span>` : `<span class="live">Live</span> ${esc(g.detail)}`;
     const d = new Date(g.start);
     return esc(d.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }));
   }
   const teamName = t => (t.rank ? `<span class="rank">${t.rank}</span> ` : '') + esc(t.short || t.name);
+  const sideName = (g, side) => side === 'draw' ? 'Draw' : teamName(g[side]);
+  const matchup = g => g.versus ? `${teamName(g.away)} vs ${teamName(g.home)}` : `${teamName(g.away)} at ${teamName(g.home)}`;
 
-  function quote(g, side, venue) {
-    const v = g[venue], q0 = g.espn;
-    if (!v || !v[side] || v[side].ask == null || !q0) return null;
-    const q = side === 'home' ? q0.home : 1 - q0.home;
-    return { g, side, venue, ...EdgeEV.price(v[side].ask, q, venue, S), info: v[side], link: v.url, ticker: v.ticker };
+  // The model a game is compared against: the one chosen for its sport, or else the first model in the
+  // sport's list (they are listed best first) that has a number for this game.
+  function modelFor(g) {
+    const ids = (data.sports[g.league] && data.sports[g.league].models) || Object.keys(g.models || {});
+    const want = S.models[g.league] || 'best';
+    if (want !== 'best') return g.models && g.models[want] ? { id: want, m: g.models[want] } : null;
+    for (const id of ids) if (g.models && g.models[id]) return { id, m: g.models[id] };
+    return null;
+  }
+
+  function quote(g, side, venue, pick) {
+    const v = g[venue];
+    if (!v || !v[side] || v[side].ask == null || !pick) return null;
+    const q = EdgeEV.prob(pick.m, side);
+    if (q == null) return null;
+    return { g, side, venue, pick, ...EdgeEV.price(v[side].ask, q, venue, S), info: v[side], link: v.url, ticker: v.ticker };
   }
 
   function bets() {
     const out = [];
     for (const g of data.games) {
-      if (S.league !== 'all' && g.league !== S.league) continue;
+      if (!inFilter(g)) continue;
       if (!S.live && g.state === 'in') continue;
-      for (const side of ['home', 'away']) {
-        const qs = ['kalshi', 'poly'].map(v => quote(g, side, v)).filter(Boolean)
+      const pick = modelFor(g);
+      if (!pick) continue;
+      for (const side of EdgeEV.outcomes(g)) {
+        const qs = ['kalshi', 'poly'].map(v => quote(g, side, v, pick)).filter(Boolean)
+          .filter(b => !b.info.approx) // no ask on the book: the ≈ last-trade price can't be bought
           .filter(b => !(S.hideLong && b.p < 0.10));
         if (!qs.length) continue;
         qs.sort((a, b) => b.roi - a.roi);
@@ -242,7 +285,11 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
     return out;
   }
 
+  // Rows: each outcome. Columns: every model with a number for this game, then Kalshi and Polymarket.
   function priceTable(g, highlight) {
+    const ids = ((data.sports[g.league] && data.sports[g.league].models) || []).filter(id => g.models && g.models[id]);
+    const sides = g.kind === 'three' ? ['home', 'draw', 'away'] : ['away', 'home'];
+    const chosen = modelFor(g);
     const cell = (side, venue) => {
       const v = g[venue] && g[venue][side];
       if (!v || v.ask == null) return '<td>–</td>';
@@ -251,35 +298,51 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
       const cls = highlight && highlight.side === side && highlight.venue === venue ? ' class="best"' : '';
       return `<td${cls}>${approx}${cents(v.ask)}${via}</td>`;
     };
-    const row = side => {
-      const t = g[side], q = g.espn ? (side === 'home' ? g.espn.home : 1 - g.espn.home) : null;
-      return `<tr><td>${teamName(t)}</td><td>${q == null ? '–' : pct(q)}</td>${cell(side, 'kalshi')}${cell(side, 'poly')}</tr>`;
+    const mcell = (id, side) => {
+      const q = EdgeEV.prob(g.models[id], side);
+      const cls = chosen && chosen.id === id ? ' class="chosen"' : '';
+      return `<td${cls}>${q == null ? '–' : pct(q)}</td>`;
     };
-    const src = g.espn ? (g.espn.source === 'live' ? 'ESPN live' : 'ESPN') : 'ESPN';
+    const row = side => `<tr><td>${sideName(g, side)}</td>${ids.map(id => mcell(id, side)).join('')}${cell(side, 'kalshi')}${cell(side, 'poly')}</tr>`;
+    const mhead = id => {
+      const m = g.models[id];
+      return `<th title="${esc(modelInfo(id).describe || '')}">${esc(modelName(id))}${derived(id) ? '<sup>*</sup>' : ''}${m.source === 'live' ? ' <span class="livetag">live</span>' : ''}</th>`;
+    };
     const links = [];
     if (g.kalshi && safeUrl(g.kalshi.url)) links.push(`<a href="${esc(g.kalshi.url)}" target="_blank" rel="noopener">Kalshi${g.kalshi.ticker ? ' (' + esc(g.kalshi.ticker) + ')' : ''}</a>`);
     if (g.poly && safeUrl(g.poly.url)) links.push(`<a href="${esc(g.poly.url)}" target="_blank" rel="noopener">Polymarket</a>`);
-    return `<table><thead><tr><th>Team</th><th>${src}</th><th>Kalshi</th><th>Poly</th></tr></thead>
-      <tbody>${row('away')}${row('home')}</tbody></table>
+    const foot = ids.some(derived) ? '<p class="foot"><sup>*</sup> built from betting odds, so not an independent opinion</p>' : '';
+    const none = ids.length ? '' : '<p class="foot">No model has a number for this game yet.</p>';
+    return `<div class="scroll"><table><thead><tr><th>${g.kind === 'three' ? 'Result' : g.versus ? 'Player' : 'Team'}</th>${ids.map(mhead).join('')}<th>Kalshi</th><th>Poly</th></tr></thead>
+      <tbody>${sides.map(row).join('')}</tbody></table></div>${foot}${none}
       ${links.length ? `<div class="links">${links.join('')}</div>` : ''}`;
   }
 
   function betCard(b) {
-    const g = b.g, t = g[b.side], o = g[b.side === 'home' ? 'away' : 'home'];
+    const g = b.g;
     const key = `${g.id}-${b.side}`;
     const vClass = b.venue === 'kalshi' ? 'venue-k' : 'venue-p';
     const vName = b.venue === 'kalshi' ? 'Kalshi' : 'Polymarket';
     const lo = Math.min(b.cost, b.q) * 100, hi = Math.max(b.cost, b.q) * 100;
     const stake = S.bankroll > 0 ? ` · ¼ Kelly ${money(S.bankroll * Math.max(0, b.kelly) / 4)}` : '';
     const alt = b.alt ? ` · ${b.alt.venue === 'kalshi' ? 'Kalshi' : 'Poly'} ${cents(b.alt.cost)} all-in` : '';
-    const via = b.venue === 'kalshi' && b.info.via === 'no' ? ` (buy No on ${esc(o.short || o.name)})` : '';
+    let pick, ctx;
+    if (b.side === 'draw') { pick = 'Draw'; ctx = matchup(g); }
+    else {
+      const o = g[b.side === 'home' ? 'away' : 'home'];
+      pick = `${teamName(g[b.side])} to win`;
+      ctx = `${g.versus ? 'vs' : b.side === 'home' ? 'vs' : 'at'} ${teamName(o)}`;
+    }
+    const other = b.side === 'home' ? g.away : g.home;
+    const via = b.venue === 'kalshi' && b.info.via === 'no' && b.side !== 'draw' ? ` (buy No on ${esc(other.short || other.name)})` : '';
+    const mLabel = `${esc(modelName(b.pick.id))}${derived(b.pick.id) ? '<sup>*</sup>' : ''}${b.pick.m.source === 'live' ? ' live' : ''}`;
     const isNew = seen.size && !seen.has(key);
     return `<article class="bet${open.has(key) ? ' open' : ''}${isNew ? ' fresh' : ''}" data-key="${esc(key)}">
       <button type="button" aria-expanded="${open.has(key)}">
         <div class="edge">+${(b.ev * 100).toFixed(1)}<small>${b.roi >= 0 ? '+' : ''}${(b.roi * 100).toFixed(0)}% per $1</small></div>
         <div>
-          <div class="pick">${teamName(t)} to win</div>
-          <div class="ctx">${b.side === 'home' ? 'vs' : 'at'} ${teamName(o)} · ${LEAGUE[g.league]} · ${when(g)}</div>
+          <div class="pick">${pick}</div>
+          <div class="ctx">${ctx} · ${esc(sportLabel(g.league))} · ${when(g)}</div>
           <div class="gapbar" aria-hidden="true">
             <div class="fill" style="left:${lo}%;width:${hi - lo}%"></div>
             <div class="mk price" style="left:${b.cost * 100}%"></div>
@@ -287,7 +350,7 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
           </div>
           <div class="nums">
             <span><span class="${vClass}">${vName}</span> <b>${b.info.approx ? '≈' : ''}${cents(b.p)}</b>${via}</span>
-            <span>ESPN <b>${pct(b.q)}</b></span>
+            <span>${mLabel} <b>${pct(b.q)}</b></span>
           </div>
           <div class="sub">All-in ${cents(b.cost)} · EV ${money(b.ev)} per contract${stake}${alt}</div>
         </div>
@@ -301,21 +364,48 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
     const has = g.kalshi || g.poly;
     return `<article class="bet open" data-key="${esc(key)}">
       <div class="detail" style="border-top:0">
-        <div class="pick" style="margin-bottom:2px">${teamName(g.away)} at ${teamName(g.home)}</div>
-        <div class="ctx" style="margin-bottom:8px">${LEAGUE[g.league]} · ${when(g)}${has ? '' : ' · no market matched'}</div>
+        <div class="pick" style="margin-bottom:2px">${matchup(g)}</div>
+        <div class="ctx" style="margin-bottom:8px">${esc(sportLabel(g.league))} · ${when(g)}${has ? '' : ' · no market matched'}</div>
         ${priceTable(g, null)}
       </div>
     </article>`;
   }
 
+  function renderChips() {
+    $('leagues').innerHTML = CHIPS.map(c => {
+      const on = S.league === c.key || (c.sports && c.sports.includes(S.league));
+      return `<button type="button" data-league="${c.key}" aria-pressed="${on}">${esc(c.label)}</button>`;
+    }).join('');
+    const grp = chipOf(S.league) && chipOf(S.league).sports ? chipOf(S.league) : groupOf(S.league);
+    const sub = $('subleagues');
+    sub.hidden = !grp;
+    if (grp) {
+      sub.innerHTML = `<button type="button" data-league="${grp.key}" aria-pressed="${S.league === grp.key}">All ${esc(grp.label.toLowerCase())}</button>` +
+        grp.sports.map(k => `<button type="button" data-league="${k}" aria-pressed="${S.league === k}">${esc(sportLabel(k))}</button>`).join('');
+    }
+  }
+
+  // One row per sport that has a choice of models.
+  let settingsFor = '';
+  function renderSettings() {
+    const sports = Object.entries(data.sports || {}).filter(([, s]) => s.models && s.models.length > 1);
+    const sig = sports.map(([k, s]) => k + s.models.join()).join('|');
+    if (sig === settingsFor) return;
+    settingsFor = sig;
+    $('modelRows').innerHTML = sports.map(([k, s]) => `<label class="row"><span>Model for ${esc(s.label)}<span class="hint">Best available uses the first one listed that has a number</span></span>
+      <select data-sport="${esc(k)}"><option value="best">Best available</option>${s.models.map(id => `<option value="${esc(id)}"${S.models[k] === id ? ' selected' : ''}>${esc(modelName(id))}${derived(id) ? ' (odds-based)' : ''}</option>`).join('')}</select></label>`).join('');
+    $('modelList').innerHTML = Object.entries(data.models || {}).map(([, m]) => `<li><b>${esc(m.label)}</b>${m.marketDerived ? ' (built from betting odds)' : ''}: ${esc(m.describe || '')}</li>`).join('');
+  }
+
   function render() {
-    document.querySelectorAll('#leagues [data-league]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.league === S.league)));
+    renderChips();
     document.querySelectorAll('#views [data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === S.view)));
     if (!data) return;
+    renderSettings();
 
-    const games = data.games.filter(g => S.league === 'all' || g.league === S.league);
-    const nk = games.filter(g => g.kalshi).length, np = games.filter(g => g.poly).length, ne = games.filter(g => g.espn).length;
-    $('summary').textContent = `${games.length} upcoming games: ${ne} with an ESPN probability, ${nk} matched on Kalshi, ${np} on Polymarket.`;
+    const games = data.games.filter(inFilter);
+    const nk = games.filter(g => g.kalshi).length, np = games.filter(g => g.poly).length, nm = games.filter(g => modelFor(g)).length;
+    $('summary').textContent = `${games.length} upcoming games: ${nm} with a model probability, ${nk} matched on Kalshi, ${np} on Polymarket.`;
 
     const errs = data.errors || [];
     $('errors').hidden = !errs.length;
@@ -324,7 +414,7 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
     const list = $('list');
     if (S.view === 'games') {
       list.innerHTML = games.length ? games.map(gameCard).join('') :
-        `<div class="empty"><strong>No upcoming games</strong>Nothing on the ESPN schedule for this league in the next few days.</div>`;
+        `<div class="empty"><strong>No upcoming games</strong>Nothing on the schedule for this sport in the next few days.</div>`;
       return;
     }
     const bs = bets();
@@ -360,6 +450,7 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
     save(); render();
   };
   $('leagues').addEventListener('click', pick);
+  $('subleagues').addEventListener('click', pick);
   $('views').addEventListener('click', pick);
   $('list').addEventListener('click', e => {
     const b = e.target.closest('.bet > button'); if (!b) return;
@@ -367,6 +458,11 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
     open.has(key) ? open.delete(key) : open.add(key);
     card.classList.toggle('open');
     b.setAttribute('aria-expanded', String(open.has(key)));
+  });
+  $('modelRows').addEventListener('change', e => {
+    const sel = e.target.closest('select[data-sport]'); if (!sel) return;
+    S.models[sel.dataset.sport] = sel.value;
+    save(); render();
   });
   $('refresh').addEventListener('click', () => load(true));
 

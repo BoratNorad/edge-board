@@ -78,7 +78,7 @@ async function realFixtures() {
     cbb: { games: 8, models: { espn: 7 }, kalshi: { listed: 6, matched: 5 }, poly: { listed: 8, matched: 7 } }, // soccer decoys dropped
   });
   const big = b.games.filter(x => x.league !== 'cbb');
-  assert.ok(big.every(x => x.espn), 'every NFL/CFB/NBA fixture game has an ESPN probability');
+  assert.ok(big.every(x => x.models.espn), 'every NFL/CFB/NBA fixture game has an ESPN probability');
   assert.ok(big.every(x => x.kalshi && x.poly), 'every NFL/CFB/NBA fixture game matched on both venues');
 
   // NFL: three New York / Los Angeles teams on the same Sunday must each land in their own game.
@@ -92,8 +92,10 @@ async function realFixtures() {
   assert.strictEqual(nyj.kalshi.home.ask, 0.34);   // No on Jets at 34¢ beats Yes on Miami at 35¢
   assert.strictEqual(nyj.poly.away.ask, 0.66);     // Polymarket bestAsk is the first outcome (Jets)
   near(nyj.poly.home.ask, 0.35, 'Dolphins ask = 1 - Jets bid');
-  near(nyj.espn.home, 30.4 / (30.4 + 69.3), 'predictor homeTeam.gameProjection (Miami) normalized');
-  assert.strictEqual(nyj.espn.source, 'pregame');
+  near(nyj.models.espn.home, 30.4 / (30.4 + 69.3), 'predictor homeTeam.gameProjection (Miami) normalized');
+  assert.strictEqual(nyj.models.espn.source, 'pregame');
+  near(nyj.models.espn.away, 1 - nyj.models.espn.home, 'two-way model gives both sides');
+  assert.strictEqual(nyj.models.espn.label, 'ESPN');
   assert.strictEqual(nyj.kalshi.url, 'https://kalshi.com/markets/kxnflgame/nfl-game/kxnflgame-26nov29nyjmia');
   assert.strictEqual(nyj.poly.url, 'https://polymarket.com/event/nfl-nyj-mia-2026-11-29');
   assert.strictEqual(lac.poly.home.label, 'Chargers'); // slug says 11-30 (UTC), kickoff is 11-29 ET
@@ -115,8 +117,8 @@ async function realFixtures() {
   // NBA: finished game dropped, live probability from the scoreboard, 100¢ prices rejected.
   assert.ok(!b.games.some(x => x.away.abbr === 'DET' && x.home.abbr === 'ORL'), 'final games are skipped');
   const den = g('DAL', 'DEN'), was = g('BOS', 'WSH');
-  assert.strictEqual(den.espn.source, 'live');
-  assert.strictEqual(den.espn.home, 0.537);
+  assert.strictEqual(den.models.espn.source, 'live');
+  assert.strictEqual(den.models.espn.home, 0.537);
   assert.strictEqual(den.kalshi.home.ask, 0.61);
   assert.strictEqual(den.kalshi.home.via, 'yes');  // tie at 61¢ goes to Yes
   assert.strictEqual(was.kalshi.home.ask, 0.01);
@@ -135,7 +137,7 @@ async function realFixtures() {
   assert.strictEqual(g('PSAB', 'JOES').poly.away.label, 'Penn State-Abington Nittany Lions');
   assert.strictEqual(sou.kalshi.away.label, 'Southern University');   // Southern Jaguars, not Southern Miss
   assert.strictEqual(g('UIW', 'HAW').poly.home.label, 'Hawaii Rainbow Warriors');
-  assert.strictEqual(g('MISS', 'ARIZ').espn, null);                   // ESPN has no predictor for this one
+  assert.ok(!g('MISS', 'ARIZ').models.espn);                   // ESPN has no predictor for this one
   const jw = g('JWU', 'BRWN');                                        // ESPN "Griffins", Polymarket "Wildcats": left unmatched
   assert.ok(!jw.kalshi && !jw.poly, 'Johnson & Wales: different nicknames, no match');
   assert.strictEqual(duke.kalshi.url, 'https://kalshi.com/markets/kxncaambgame/mens-college-basketball-game/kxncaambgame-26nov25connduke');
@@ -210,9 +212,9 @@ async function edgeCases() {
   assert.strictEqual(g('1').kalshi.home.via, 'no');
   assert.strictEqual(g('1').poly.home.ask, 0.56);            // 1 - Jets bid 0.44 (not the 1H line)
   assert.strictEqual(g('1').poly.url, `https://polymarket.com/event/nfl-nyj-nyg-${today}`);
-  near(g('1').espn.home, 0.6, 'predictor');
+  near(g('1').models.espn.home, 0.6, 'predictor');
   // live game with a tie market: YES only
-  assert.strictEqual(g('2').espn.source, 'live');
+  assert.strictEqual(g('2').models.espn.source, 'live');
   assert.strictEqual(g('2').kalshi.away.ask, 0.6);
   assert.strictEqual(g('2').kalshi.away.via, 'yes');
   assert.ok(!g('2').poly);                                   // its Polymarket line is closed
@@ -448,7 +450,6 @@ async function soccer() {
   near(mm.home + mm.draw + mm.away, 1, 'model sums to 1');
   assert.strictEqual(mm.marketDerived, false);
   assert.strictEqual(nfo.kind, 'three');
-  assert.ok(!nfo.espn, 'no two-way alias on a three-way game');
   assert.strictEqual(nfo.kalshi.home.label, 'Nottingham Forest');
   assert.strictEqual(nfo.kalshi.draw.via, 'yes');
   assert.strictEqual(nfo.poly.home.label, 'Nottingham Forest FC');

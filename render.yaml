@@ -6,3 +6,8 @@ services:
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /healthz
+    envVars:
+      # The free plan has 512 MB. Parsing a cold board peaks well above the ~40 MB it keeps, so cap the
+      # heap to make Node collect sooner instead of growing toward the limit.
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=300
