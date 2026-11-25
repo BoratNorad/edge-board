@@ -181,7 +181,7 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
     <label class="row"><span>Minimum edge (points)<span class="hint">Model % minus your all-in price</span></span><input type="number" id="minEdge" min="0" max="50" step="0.5"></label>
     <label class="row"><span>Include live games</span><input type="checkbox" id="live"></label>
     <label class="row"><span>Hide longshots under 10¢</span><input type="checkbox" id="hideLong"></label>
-    <label class="row"><span>Sort by return per $1<span class="hint">Off sorts by edge in points</span></span><input type="checkbox" id="sortRoi"></label>
+    <label class="row"><span>Sort bets by</span><select id="sort"><option value="roi">Return per $1</option><option value="ev">Edge (points)</option><option value="start">Starting soonest</option></select></label>
     <label class="row"><span>Include Kalshi taker fee<span class="hint">7% × price × (1 − price) per contract</span></span><input type="checkbox" id="kFee"></label>
     <label class="row"><span>Polymarket fee (% of cost)</span><input type="number" id="pFee" min="0" max="10" step="0.1"></label>
     <label class="row"><span>Bankroll ($)<span class="hint">Shows a quarter-Kelly stake per bet</span></span><input type="number" id="bankroll" min="0" step="10"></label>
@@ -207,6 +207,7 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
   let S = { ...DEFAULTS };
   try { S = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('edgeboard') || '{}') }; } catch (_) {}
   if (!S.models || typeof S.models !== 'object') S.models = {};
+  if (!['roi', 'ev', 'start'].includes(S.sort)) S.sort = S.sortRoi === false ? 'ev' : 'roi'; // carry over the old checkbox
   const save = () => { try { localStorage.setItem('edgeboard', JSON.stringify(S)); } catch (_) {} };
 
   let data = null;
@@ -281,7 +282,13 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
         out.push(best);
       }
     }
-    out.sort((a, b) => S.sortRoi ? b.roi - a.roi : b.ev - a.ev);
+    // Starting soonest: by start time (games already under way first), best return first within a game.
+    const bySort = {
+      roi: (a, b) => b.roi - a.roi,
+      ev: (a, b) => b.ev - a.ev,
+      start: (a, b) => (Date.parse(a.g.start) - Date.parse(b.g.start)) || (b.roi - a.roi),
+    };
+    out.sort(bySort[S.sort] || bySort.roi);
     return out;
   }
 
@@ -472,7 +479,9 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
     el.addEventListener('input', () => { S[id] = kind === 'check' ? el.checked : Number(el.value); save(); render(); });
   };
   bind('minEdge'); bind('pFee'); bind('bankroll');
-  bind('live', 'check'); bind('hideLong', 'check'); bind('sortRoi', 'check'); bind('kFee', 'check');
+  bind('live', 'check'); bind('hideLong', 'check'); bind('kFee', 'check');
+  $('sort').value = S.sort;
+  $('sort').addEventListener('change', () => { S.sort = $('sort').value; save(); render(); });
 
   render();
   load(false);
