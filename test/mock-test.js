@@ -10,7 +10,9 @@ const path = require('path');
 
 const FIX = path.join(__dirname, 'fixtures');
 const fx = name => JSON.parse(fs.readFileSync(path.join(FIX, name), 'utf8'));
-const leagueOf = p => (p.includes('college') ? 'cfb' : p.includes('nfl') ? 'nfl' : 'nba');
+const { LEAGUES } = require('../server.js');
+// "/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard" -> "cbb"
+const leagueOf = p => Object.keys(LEAGUES).find(k => p.includes(`/${LEAGUES[k].espn}/`));
 const reply = body => ({ ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(body)) });
 
 function freshServer() {
@@ -28,13 +30,8 @@ const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-9, `${msg}: ${a} != $
 /* ---------- 1. real fixtures ---------- */
 
 async function realFixtures() {
-  const sports = fx('poly-sports.json');
-  const seriesLeague = Object.fromEntries(sports.map(r => [String(r.series), r.sport]));
-  const polyEvents = { nfl: fx('poly-nfl-events.json'), cfb: fx('poly-cfb-events.json'), nba: fx('poly-nba-events.json') };
-  // Put the 1H moneyline ahead of the full-game one for Kansas St. at Iowa St.: it must still pick the full game.
-  const ksu = polyEvents.cfb.find(e => e.slug === 'cfb-kanst-iowast-2026-11-28');
-  ksu.markets.sort((a, b) => (a.sportsMarketType === 'moneyline') - (b.sportsMarketType === 'moneyline'));
-  assert.strictEqual(ksu.markets[0].sportsMarketType, 'first_half_moneyline');
+  const tagLeague = Object.fromEntries(Object.entries(LEAGUES).map(([k, L]) => [L.polyTag, k]));
+  const seriesLeague = Object.fromEntries(Object.entries(LEAGUES).map(([k, L]) => [L.kalshi, k]));
 
   global.fetch = async url => {
     const u = new URL(url);
@@ -48,11 +45,15 @@ async function realFixtures() {
       return reply(fx(`espn-${lg}-summaries.json`)[u.searchParams.get('event')] || {});
     }
     if (u.host === 'api.elections.kalshi.com') {
-      const lg = { KXNFLGAME: 'nfl', KXNCAAFGAME: 'cfb', KXNBAGAME: 'nba' }[u.searchParams.get('series_ticker')];
+      const lg = seriesLeague[u.searchParams.get('series_ticker')];
       return reply(lg ? fx(`kalshi-${lg}-markets.json`) : { markets: [], cursor: '' });
     }
-    if (u.pathname === '/sports') return reply(sports);
-    return reply(polyEvents[seriesLeague[u.searchParams.get('series_id')]] || []);
+    assert.strictEqual(u.pathname, '/markets', 'Polymarket: /markets only (/events pages are ~17 MB)');
+    assert.strictEqual(u.searchParams.get('sports_market_types'), 'moneyline');
+    assert.ok(u.searchParams.get('end_date_min') && u.searchParams.get('end_date_max'), 'date window is set');
+    const lg = tagLeague[u.searchParams.get('tag_id')];
+    assert.ok(lg, 'known tag_id');
+    return reply(Number(u.searchParams.get('offset')) ? [] : fx(`poly-${lg}-markets.json`));
   };
 
   const b = await freshServer().buildBoard();
@@ -63,12 +64,14 @@ async function realFixtures() {
   };
   assert.deepStrictEqual(b.errors, []);
   assert.deepStrictEqual(b.stats, {
-    nfl: { games: 5, kalshi: { listed: 8, matched: 5 }, poly: { listed: 8, matched: 5 } },
-    cfb: { games: 8, kalshi: { listed: 10, matched: 8 }, poly: { listed: 12, matched: 8 } },
-    nba: { games: 2, kalshi: { listed: 4, matched: 2 }, poly: { listed: 9, matched: 2 } },
+    nfl: { games: 5, kalshi: { listed: 8, matched: 5 }, poly: { listed: 5, matched: 5 } },
+    cfb: { games: 8, kalshi: { listed: 10, matched: 8 }, poly: { listed: 8, matched: 8 } },
+    nba: { games: 2, kalshi: { listed: 4, matched: 2 }, poly: { listed: 2, matched: 2 } },
+    cbb: { games: 8, kalshi: { listed: 6, matched: 5 }, poly: { listed: 8, matched: 7 } }, // soccer decoys dropped
   });
-  assert.ok(b.games.every(x => x.espn), 'every fixture game has an ESPN probability');
-  assert.ok(b.games.every(x => x.kalshi && x.poly), 'every fixture game matched on both venues');
+  const big = b.games.filter(x => x.league !== 'cbb');
+  assert.ok(big.every(x => x.espn), 'every NFL/CFB/NBA fixture game has an ESPN probability');
+  assert.ok(big.every(x => x.kalshi && x.poly), 'every NFL/CFB/NBA fixture game matched on both venues');
 
   // NFL: three New York / Los Angeles teams on the same Sunday must each land in their own game.
   const nyj = g('NYJ', 'MIA'), nyg = g('NYG', 'IND'), lac = g('NE', 'LAC');
@@ -98,7 +101,7 @@ async function realFixtures() {
   assert.strictEqual(g('KSU', 'ISU').kalshi.away.label, 'Kansas St.');
   assert.strictEqual(g('KU', 'OKST').kalshi.away.label, 'Kansas');
   assert.strictEqual(g('MSU', 'RUTG').kalshi.away.label, 'Michigan St.');
-  assert.strictEqual(g('KSU', 'ISU').poly.away.ask, 0.38); // full-game line, not the 1H line listed first
+  assert.strictEqual(g('KSU', 'ISU').poly.away.ask, 0.38);
   assert.strictEqual(g('MICH', 'OSU').kalshi.url, 'https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26nov28michosu');
 
   // NBA: finished game dropped, live probability from the scoreboard, 100¢ prices rejected.
@@ -110,6 +113,24 @@ async function realFixtures() {
   assert.strictEqual(den.kalshi.home.via, 'yes');  // tie at 61¢ goes to Yes
   assert.strictEqual(was.kalshi.home.ask, 0.01);
   assert.strictEqual(was.kalshi.away, null);       // Yes at $1.00 and No at $1.00 are not buyable prices
+  assert.strictEqual(den.poly.home.ask, 0.56);     // 1 - Mavericks bid 0.44
+
+  // College basketball: Polymarket uses "School Nickname", Kalshi the school; aliases bridge ESPN's spelling.
+  const syr = g('UALB', 'SYR'), duke = g('CONN', 'DUKE'), psu = g('MEM', 'PSU'), sou = g('SOU', 'NEB');
+  assert.strictEqual(syr.kalshi.away.label, 'University at Albany');
+  assert.strictEqual(syr.poly.away.label, 'Albany Great Danes');
+  assert.strictEqual(duke.poly.away.label, 'Connecticut Huskies');
+  assert.strictEqual(duke.kalshi.away.label, 'UConn');
+  assert.strictEqual(duke.kalshi.away.ask, 0.57);   // Yes UConn 57¢ beats No on Duke 58¢
+  assert.strictEqual(psu.kalshi.home.label, 'Penn St.');               // Penn State, not Penn State Abington
+  assert.strictEqual(psu.poly.home.label, 'Penn State Nittany Lions');
+  assert.strictEqual(g('PSAB', 'JOES').poly.away.label, 'Penn State-Abington Nittany Lions');
+  assert.strictEqual(sou.kalshi.away.label, 'Southern University');   // Southern Jaguars, not Southern Miss
+  assert.strictEqual(g('UIW', 'HAW').poly.home.label, 'Hawaii Rainbow Warriors');
+  assert.strictEqual(g('MISS', 'ARIZ').espn, null);                   // ESPN has no predictor for this one
+  const jw = g('JWU', 'BRWN');                                        // ESPN "Griffins", Polymarket "Wildcats": left unmatched
+  assert.ok(!jw.kalshi && !jw.poly, 'Johnson & Wales: different nicknames, no match');
+  assert.strictEqual(duke.kalshi.url, 'https://kalshi.com/markets/kxncaambgame/mens-college-basketball-game/kxncaambgame-26nov25connduke');
 }
 
 /* ---------- 2. hand-made edge cases ---------- */
@@ -131,6 +152,7 @@ async function edgeCases() {
     nfl: { events: [ev('1', T('NYJ', 'New York', 'Jets'), T('NYG', 'New York', 'Giants')), ev('2', T('KC', 'Kansas City', 'Chiefs'), T('DAL', 'Dallas', 'Cowboys'), 'in', 0.30)] },
     cfb: { events: [ev('3', T('OSU', 'Ohio State', 'Buckeyes'), T('MICH', 'Michigan', 'Wolverines'))] },
     nba: { events: [ev('4', T('LAL', 'Los Angeles', 'Lakers'), T('LAC', 'LA', 'Clippers', { displayName: 'LA Clippers' }))] },
+    cbb: { events: [] }, // a league with nothing scheduled must not error
   };
   const pred = { '1': [40, 60], '3': [70, 30], '4': [55, 45] };
   // Real Kalshi shape: prices only as 4-decimal dollar strings, volume as volume_fp.
@@ -143,15 +165,18 @@ async function edgeCases() {
     KXNCAAFGAME: [km(`KXNCAAFGAME-${kd}OSUMICH`, 'OSU', 'Ohio St.', 0.62, 0.36), km(`KXNCAAFGAME-${kd}OSUMICH`, 'MICH', 'Michigan', 0.38, 0.40)],
     KXNBAGAME: [km(`KXNBAGAME-${kd}LALLAC`, 'LAL', 'Los Angeles L', 0.48, 0.50), km(`KXNBAGAME-${kd}LALLAC`, 'LAC', 'Los Angeles C', 0.53, 0.51)],
   };
-  // Real Gamma shape: the full-game line is sportsMarketType "moneyline"; look-alikes come first here on purpose.
-  const pe = (slug, outcomes, bid, ask) => ({ slug, markets: [
-    { question: 'Spread: X (-3.5)', sportsMarketType: 'spreads', outcomes: '["A","B"]', bestBid: 0.5, bestAsk: 0.51, active: true, closed: false },
-    { question: 'x vs y: 1H Moneyline', sportsMarketType: 'first_half_moneyline', outcomes: JSON.stringify(outcomes), bestBid: 0.2, bestAsk: 0.8, active: true, closed: false },
-    { question: 'x vs y', sportsMarketType: 'moneyline', outcomes: JSON.stringify(outcomes), bestBid: bid, bestAsk: ask, active: true, closed: false, acceptingOrders: true } ] });
+  // Real Gamma /markets shape, plus look-alikes the parser must drop: a Yes/No future typed "moneyline",
+  // a closed game, another sport under the same tag, and a 1H moneyline listed after the real line
+  // (if it got through, it would overwrite the full-game prices).
+  const pm = (slug, outcomes, bid, ask, extra = {}) => ({ slug, question: 'x vs y', sportsMarketType: 'moneyline', outcomes: JSON.stringify(outcomes),
+    bestBid: bid, bestAsk: ask, active: true, closed: false, acceptingOrders: true, gameStartTime: `${today} 23:30:00+00`, events: [{ slug }], ...extra });
   const poly = {
-    '10': [pe(`nfl-nyj-nyg-${today}`, ['Jets', 'Giants'], 0.44, 0.46), { slug: 'super-bowl-champion-2027', markets: [{ question: 'Will X win?', outcomes: '["Yes","No"]', bestBid: 0.1, bestAsk: 0.11 }] }],
-    '20': [pe(`cfb-osu-mich-${today}`, ['Ohio State', 'Michigan'], 0.60, 0.63)],
-    '30': [pe(`nba-lal-lac-${today}`, ['Lakers', 'Clippers'], 0.47, 0.49)],
+    nfl: [pm('nfl-will-the-jets-win-the-afc-east', ['Yes', 'No'], 0.1, 0.11),
+          pm(`nfl-kc-dal-${today}`, ['Chiefs', 'Cowboys'], 0.5, 0.52, { closed: true }),
+          pm(`nfl-nyj-nyg-${today}`, ['Jets', 'Giants'], 0.44, 0.46),
+          pm(`nfl-nyj-nyg-${today}-1h-moneyline`, ['Jets', 'Giants'], 0.2, 0.8, { sportsMarketType: 'first_half_moneyline', events: [{ slug: `nfl-nyj-nyg-${today}` }] })],
+    cfb: [pm(`cbb-osu-mich-${today}`, ['Ohio State Buckeyes', 'Michigan Wolverines'], 0.1, 0.9), pm(`cfb-osu-mich-${today}`, ['Ohio State', 'Michigan'], 0.60, 0.63)],
+    nba: [pm(`nba-lal-lac-${today}`, ['Lakers', 'Clippers'], 0.47, 0.49)],
   };
 
   global.fetch = async url => {
@@ -163,8 +188,8 @@ async function edgeCases() {
       return reply(p ? { predictor: { awayTeam: { gameProjection: String(p[0]) }, homeTeam: { gameProjection: String(p[1]) } } } : {});
     }
     if (u.host === 'api.elections.kalshi.com') return reply({ markets: kalshi[u.searchParams.get('series_ticker')] || [], cursor: '' });
-    if (u.pathname === '/sports') return reply([{ sport: 'nfl', series: '10' }, { sport: 'cfb', series: '20' }, { sport: 'nba', series: '30' }]);
-    return reply(poly[u.searchParams.get('series_id')] || []);
+    const lg = Object.keys(LEAGUES).find(k => LEAGUES[k].polyTag === u.searchParams.get('tag_id'));
+    return reply(poly[lg] || []);
   };
 
   const b = await freshServer().buildBoard();
@@ -176,15 +201,16 @@ async function edgeCases() {
   assert.strictEqual(g('1').kalshi.home.ask, 0.5);           // NO on Jets at 50 beats YES Giants 52
   assert.strictEqual(g('1').kalshi.home.via, 'no');
   assert.strictEqual(g('1').poly.home.ask, 0.56);            // 1 - Jets bid 0.44 (not the 1H line)
+  assert.strictEqual(g('1').poly.url, `https://polymarket.com/event/nfl-nyj-nyg-${today}`);
   near(g('1').espn.home, 0.6, 'predictor');
   // live game with a tie market: YES only
   assert.strictEqual(g('2').espn.source, 'live');
   assert.strictEqual(g('2').kalshi.away.ask, 0.6);
   assert.strictEqual(g('2').kalshi.away.via, 'yes');
-  assert.ok(!g('2').poly);
+  assert.ok(!g('2').poly);                                   // its Polymarket line is closed
   // Ohio St. normalization
   assert.strictEqual(g('3').kalshi.away.label, 'Ohio St.');
-  assert.strictEqual(g('3').poly.away.ask, 0.63);
+  assert.strictEqual(g('3').poly.away.ask, 0.63);            // not the cbb- market under the shared tag
   // Lakers vs Clippers
   assert.strictEqual(g('4').kalshi.away.label, 'Los Angeles L');
   assert.strictEqual(g('4').kalshi.home.label, 'Los Angeles C');
@@ -213,6 +239,12 @@ function nameTable() {
     ['Los Angeles C', T('LAC', 'LA', 'Clippers', 'LA Clippers', 'Clippers'), 2], ['New York J', T('NYG', 'New York', 'Giants'), 0],
     ['New York G', T('NYG', 'New York', 'Giants'), 2], ['New York', T('NY', 'New York', 'Knicks'), 3],
     ['Kansas City', T('KC', 'Kansas City', 'Chiefs'), 3], ['Golden State', T('GS', 'Golden State', 'Warriors'), 3],
+    // college basketball, Polymarket "School Nickname" labels
+    ['Hawaii Rainbow Warriors', T('HAW', "Hawai'i", 'Rainbow Warriors'), 3], ['Connecticut Huskies', T('CONN', 'UConn', 'Huskies'), 3],
+    ['Penn State Nittany Lions', T('PSAB', 'Penn State Abington', 'Nittany Lions'), 0], ['Penn State-Abington Nittany Lions', T('PSU', 'Penn State', 'Nittany Lions'), 0],
+    ['Southern Jaguars', T('USM', 'Southern Miss', 'Golden Eagles'), 0], ['Bethesda Lion Angels', T('BTHS', 'Bethesda', 'Flames'), 0],
+    ['Detroit Titans', T('DETM', 'Detroit Mercy', 'Titans'), 3], ['Detroit', T('DETM', 'Detroit Mercy', 'Titans'), 0], ['Detroit', T('DET', 'Detroit', 'Pistons'), 3],
+    ['Miami (OH) RedHawks', T('MIA', 'Miami', 'Hurricanes'), 0], ['Albany Great Danes', T('UALB', 'UAlbany', 'Great Danes'), 3],
   ];
   const wrong = cases.filter(([l, t, want]) => nameScore(l, t) !== want).map(([l, t, want]) => `${l} -> ${t.name}: got ${nameScore(l, t)}, want ${want}`);
   assert.deepStrictEqual(wrong, []);

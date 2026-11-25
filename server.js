@@ -17,9 +17,13 @@ const KALSHI = 'https://api.elections.kalshi.com/trade-api/v2';
 const GAMMA = 'https://gamma-api.polymarket.com';
 
 const LEAGUES = {
-  nfl: { label: 'NFL', espn: 'football/nfl', kalshi: 'KXNFLGAME', kalshiSlug: 'nfl-game', poly: ['nfl'], daysAhead: 7 },
-  cfb: { label: 'CFB', espn: 'football/college-football', espnQuery: '&groups=80', kalshi: 'KXNCAAFGAME', kalshiSlug: 'college-football-game', poly: ['cfb', 'ncaaf'], daysAhead: 7 },
-  nba: { label: 'NBA', espn: 'basketball/nba', kalshi: 'KXNBAGAME', kalshiSlug: 'nba-game', poly: ['nba'], daysAhead: 2 },
+  // poly = Polymarket slug prefix; polyTag = Gamma tag id that /markets filters by (CBB's own tag 101178
+  // returns nothing there, so it uses 100639 "games", all sports, narrowed by the slug prefix).
+  // espnQuery groups: 80 = FBS, 50 = all of Division I.
+  nfl: { label: 'NFL', espn: 'football/nfl', kalshi: 'KXNFLGAME', kalshiSlug: 'nfl-game', poly: 'nfl', polyTag: '450', daysAhead: 7 },
+  cfb: { label: 'CFB', espn: 'football/college-football', espnQuery: '&groups=80', kalshi: 'KXNCAAFGAME', kalshiSlug: 'college-football-game', poly: 'cfb', polyTag: '100351', daysAhead: 7 },
+  nba: { label: 'NBA', espn: 'basketball/nba', kalshi: 'KXNBAGAME', kalshiSlug: 'nba-game', poly: 'nba', polyTag: '745', daysAhead: 2 },
+  cbb: { label: 'CBB', espn: 'basketball/mens-college-basketball', espnQuery: '&groups=50', kalshi: 'KXNCAAMBGAME', kalshiSlug: 'mens-college-basketball-game', poly: 'cbb', polyTag: '100639', daysAhead: 2 },
 };
 
 /* ---------- helpers ---------- */
@@ -80,7 +84,9 @@ function norm(s) {
   return ALIAS[n] || n;
 }
 
-// Market spellings that ESPN writes differently (keys and values are already normalized).
+// Market spellings that ESPN writes differently (keys and values are already normalized, so "St." is
+// "state"). Applied to a whole label, and to the school part of a Polymarket "School Nickname" label.
+// Never add a bare city that is also a pro team ("detroit"): aliases apply to every league.
 const ALIAS = {
   'louisiana monroe': 'ul monroe',
   'miami fl': 'miami',
@@ -89,10 +95,23 @@ const ALIAS = {
   'umass': 'massachusetts',
   'fiu': 'florida international',
   'southern university': 'southern',
-  'university at albany': 'albany',
+  'university at albany': 'ualbany',
+  'albany': 'ualbany',
   'mississippi': 'ole miss',
   'hawaii': 'hawai i',
   'appalachian state': 'app state',
+  'southeastern louisiana': 'se louisiana',
+  'usc upstate': 'south carolina upstate',
+  'connecticut': 'uconn',
+  'csun': 'cal state northridge',
+  'bakersfield': 'cal state bakersfield',
+  'siue': 'siu edwardsville',
+  'uncw': 'unc wilmington',
+  'north carolina state': 'nc state',
+  'state thomas mn': 'state thomas',
+  'montreat college': 'montreat',
+  'detroit titans': 'detroit mercy titans',
+  'florida international golden panthers': 'florida international panthers',
 };
 
 function teamNames(t) {
@@ -118,6 +137,15 @@ function cityPlusNick(lt, team) {
   return false;
 }
 
+// Polymarket college labels are "School Nickname" ("Hawaii Rainbow Warriors"). If the nickname is
+// exactly ESPN's, compare the school part through ALIAS. A different nickname never matches.
+function schoolPlusNick(lt, team) {
+  const nick = norm(team.nick).split(' ').filter(Boolean);
+  if (!nick.length || lt.length <= nick.length || lt.slice(-nick.length).join(' ') !== nick.join(' ')) return false;
+  const school = lt.slice(0, -nick.length).join(' ');
+  return (ALIAS[school] || school) === norm(team.location);
+}
+
 // How well a market's label ("Los Angeles L", "Ohio St.", "Chiefs") fits an ESPN team.
 // 3 = same name, 2.5 = same abbreviation, 2 = city + partial nickname, 0 = no match.
 function nameScore(label, team, code) {
@@ -125,6 +153,7 @@ function nameScore(label, team, code) {
   if (!L) return 0;
   let best = 0;
   for (const n of teamNames(team)) if (L === norm(n)) best = 3;
+  if (!best && schoolPlusNick(L.split(' '), team)) best = 3;
   if (!best && cityPlusNick(L.split(' '), team)) best = 2;
   if (team.abbr && label.trim().toUpperCase() === team.abbr.toUpperCase()) best = Math.max(best, 2.5);
   if (best > 0 && code && team.abbr && code.toUpperCase() === team.abbr.toUpperCase()) best += 0.5;
@@ -276,49 +305,38 @@ async function kalshiEvents(key) {
 
 /* ---------- Polymarket ---------- */
 
-let polySports = null;
-async function polySeriesId(L) {
-  if (!polySports || Date.now() - polySports.t > 6 * 3600e3) {
-    try { polySports = { t: Date.now(), rows: await getJSON(`${GAMMA}/sports`) }; }
-    catch (_) { polySports = { t: Date.now() - 5.5 * 3600e3, rows: [] }; }
-  }
-  const rows = Array.isArray(polySports.rows) ? polySports.rows : [];
-  const r = rows.find(x => L.poly.includes(String(x.sport || '').toLowerCase()));
-  return r && r.series ? String(r.series).split(',')[0].trim() : null;
-}
-
-function pickMoneyline(markets) {
-  const ok = m => m && m.closed !== true && m.active !== false && m.acceptingOrders !== false;
-  // Exact match: Gamma also lists first_half_moneyline, q1_moneyline, second_half_moneyline, ...
-  const type = m => String(m.sportsMarketType || m.sports_market_type || '').toLowerCase();
-  const typed = markets.find(m => ok(m) && type(m) === 'moneyline');
-  if (typed) return typed;
-  if (markets.some(m => type(m))) return null; // typed event whose full-game line is closed: don't guess
-  return markets.find(m => {
-    if (!ok(m)) return false;
-    const o = parseArr(m.outcomes);
-    return o && o.length === 2 && !/^(yes|no)$/i.test(o[0]) && !/spread|o\/u|total|over|under|half|quarter|1h|2h|points|draw/i.test(m.question || '');
-  });
+// Full-game moneylines only. /events carries every prop market (one page of 100 college basketball
+// events is ~17 MB) and caps pages at 100, so ask /markets for sportsMarketType=moneyline inside the
+// league's date window and page through it. endDate is the scheduled start, so the window starts
+// 8 hours back to keep games in progress.
+function isGameLine(m, prefix) {
+  if (!m || m.closed === true || m.active === false || m.acceptingOrders === false) return false;
+  if (String(m.sportsMarketType || '').toLowerCase() !== 'moneyline') return false; // not first_half_moneyline etc.
+  if (!String(m.slug || '').startsWith(prefix)) return false;                     // drops other sports and futures
+  const o = parseArr(m.outcomes);
+  return !!o && o.length === 2 && !/^(yes|no)$/i.test(String(o[0]));
 }
 
 async function polyEvents(key) {
   const L = LEAGUES[key];
-  const qs = 'active=true&closed=false&limit=500';
-  let evs = [];
-  const sid = await polySeriesId(L);
-  if (sid) { try { evs = await getJSON(`${GAMMA}/events?series_id=${sid}&${qs}`); } catch (_) { evs = []; } }
-  if (!Array.isArray(evs) || !evs.length) {
-    for (const slug of L.poly) {
-      try { evs = await getJSON(`${GAMMA}/events?tag_slug=${slug}&${qs}`); } catch (_) { evs = []; }
-      if (Array.isArray(evs) && evs.length) break;
-    }
+  const now = Date.now();
+  const qs = new URLSearchParams({
+    sports_market_types: 'moneyline', tag_id: L.polyTag, closed: 'false', limit: '100',
+    end_date_min: new Date(now - 8 * 3600e3).toISOString(),
+    end_date_max: new Date(now + (L.daysAhead + 1) * 864e5).toISOString(),
+  });
+  const markets = new Map();
+  for (let page = 0; page < 20; page++) {
+    qs.set('offset', String(page * 100));
+    const batch = await getJSON(`${GAMMA}/markets?${qs}`);
+    if (!Array.isArray(batch)) break;
+    for (const m of batch) if (isGameLine(m, `${L.poly}-`)) markets.set(m.slug, m);
+    if (batch.length < 100) break;
   }
   const out = [];
-  for (const ev of Array.isArray(evs) ? evs : []) {
-    const m = pickMoneyline(ev.markets || []);
-    if (!m) continue;
+  for (const m of markets.values()) {
     const outcomes = parseArr(m.outcomes);
-    if (!outcomes || outcomes.length !== 2) continue;
+    const ev = (Array.isArray(m.events) && m.events[0]) || { slug: m.slug };
     const bid0 = validPrice(num(m.bestBid)), ask0 = validPrice(num(m.bestAsk));
     let prices;
     if (ask0 != null && bid0 != null) {

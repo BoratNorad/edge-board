@@ -157,6 +157,7 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
     <button type="button" data-league="nfl" aria-pressed="false">NFL</button>
     <button type="button" data-league="cfb" aria-pressed="false">College FB</button>
     <button type="button" data-league="nba" aria-pressed="false">NBA</button>
+    <button type="button" data-league="cbb" aria-pressed="false">College BB</button>
   </div>
   <div class="seg views" id="views" role="group" aria-label="View">
     <button type="button" data-view="bets" aria-pressed="true">Best bets</button>
@@ -186,7 +187,7 @@ details.settings summary { cursor: pointer; padding: 12px 0; font: 600 18px/1.2 
 <script>
 (() => {
   'use strict';
-  const LEAGUE = { nfl: 'NFL', cfb: 'CFB', nba: 'NBA' };
+  const LEAGUE = { nfl: 'NFL', cfb: 'CFB', nba: 'NBA', cbb: 'CBB' };
   const DEFAULTS = { league: 'all', view: 'bets', minEdge: 2, live: true, hideLong: true, sortRoi: true, kFee: true, pFee: 0, bankroll: 0 };
   let S = { ...DEFAULTS };
   try { S = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('edgeboard') || '{}') }; } catch (_) {}

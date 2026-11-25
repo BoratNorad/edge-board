@@ -1,0 +1,1220 @@
+{
+ "leagues": [
+  {
+   "id": "41",
+   "uid": "s:40~l:41",
+   "name": "NCAA Men's Basketball",
+   "abbreviation": "NCAAM",
+   "midsizeName": "NCAAM Basketball",
+   "slug": "mens-college-basketball",
+   "season": {
+    "year": 2027,
+    "startDate": "2026-07-13T07:00Z",
+    "endDate": "2027-04-07T06:59Z",
+    "displayName": "2026-27",
+    "type": {
+     "id": "2",
+     "type": 2,
+     "name": "Regular Season",
+     "abbreviation": "reg"
+    }
+   },
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_MensBasketball.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "lastUpdated": "2026-09-17T20:36Z"
+    },
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_MensBasketball.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "dark"
+     ],
+     "lastUpdated": "2026-09-17T20:36Z"
+    }
+   ],
+   "calendarType": "day",
+   "calendarIsWhitelist": true,
+   "calendarStartDate": "2026-07-13T07:00Z",
+   "calendarEndDate": "2027-04-07T06:59Z",
+   "calendar": [
+    "2026-11-01T07:00Z",
+    "2026-11-02T08:00Z",
+    "2026-11-03T08:00Z",
+    "2026-11-04T08:00Z",
+    "2026-11-05T08:00Z",
+    "2026-11-06T08:00Z",
+    "2026-11-07T08:00Z",
+    "2026-11-08T08:00Z",
+    "2026-11-09T08:00Z",
+    "2026-11-10T08:00Z",
+    "2026-11-11T08:00Z",
+    "2026-11-12T08:00Z",
+    "2026-11-13T08:00Z",
+    "2026-11-14T08:00Z",
+    "2026-11-15T08:00Z",
+    "2026-11-16T08:00Z",
+    "2026-11-17T08:00Z",
+    "2026-11-18T08:00Z",
+    "2026-11-19T08:00Z",
+    "2026-11-20T08:00Z",
+    "2026-11-21T08:00Z",
+    "2026-11-22T08:00Z",
+    "2026-11-23T08:00Z",
+    "2026-11-24T08:00Z",
+    "2026-11-25T08:00Z",
+    "2026-11-26T08:00Z",
+    "2026-11-27T08:00Z",
+    "2026-11-28T08:00Z",
+    "2026-11-29T08:00Z",
+    "2026-11-30T08:00Z",
+    "2026-12-01T08:00Z",
+    "2026-12-02T08:00Z",
+    "2026-12-03T08:00Z",
+    "2026-12-04T08:00Z",
+    "2026-12-05T08:00Z",
+    "2026-12-06T08:00Z",
+    "2026-12-07T08:00Z",
+    "2026-12-08T08:00Z",
+    "2026-12-09T08:00Z",
+    "2026-12-10T08:00Z",
+    "2026-12-11T08:00Z",
+    "2026-12-12T08:00Z",
+    "2026-12-13T08:00Z",
+    "2026-12-14T08:00Z",
+    "2026-12-15T08:00Z",
+    "2026-12-16T08:00Z",
+    "2026-12-17T08:00Z",
+    "2026-12-18T08:00Z",
+    "2026-12-19T08:00Z",
+    "2026-12-20T08:00Z",
+    "2026-12-21T08:00Z",
+    "2026-12-22T08:00Z",
+    "2026-12-23T08:00Z",
+    "2026-12-27T08:00Z",
+    "2026-12-28T08:00Z",
+    "2026-12-29T08:00Z",
+    "2026-12-30T08:00Z",
+    "2026-12-31T08:00Z",
+    "2027-01-01T08:00Z",
+    "2027-01-02T08:00Z",
+    "2027-01-03T08:00Z",
+    "2027-01-04T08:00Z",
+    "2027-01-05T08:00Z",
+    "2027-01-06T08:00Z",
+    "2027-01-07T08:00Z",
+    "2027-01-08T08:00Z",
+    "2027-01-09T08:00Z",
+    "2027-01-10T08:00Z",
+    "2027-01-11T08:00Z",
+    "2027-01-12T08:00Z",
+    "2027-01-13T08:00Z",
+    "2027-01-14T08:00Z",
+    "2027-01-15T08:00Z",
+    "2027-01-16T08:00Z",
+    "2027-01-17T08:00Z",
+    "2027-01-18T08:00Z",
+    "2027-01-19T08:00Z",
+    "2027-01-20T08:00Z",
+    "2027-01-21T08:00Z",
+    "2027-01-22T08:00Z",
+    "2027-01-23T08:00Z",
+    "2027-01-24T08:00Z",
+    "2027-01-25T08:00Z",
+    "2027-01-26T08:00Z",
+    "2027-01-27T08:00Z",
+    "2027-01-28T08:00Z",
+    "2027-01-29T08:00Z",
+    "2027-01-30T08:00Z",
+    "2027-01-31T08:00Z",
+    "2027-02-01T08:00Z",
+    "2027-02-02T08:00Z",
+    "2027-02-03T08:00Z",
+    "2027-02-04T08:00Z",
+    "2027-02-05T08:00Z",
+    "2027-02-06T08:00Z",
+    "2027-02-07T08:00Z",
+    "2027-02-08T08:00Z",
+    "2027-02-09T08:00Z",
+    "2027-02-10T08:00Z",
+    "2027-02-11T08:00Z",
+    "2027-02-12T08:00Z",
+    "2027-02-13T08:00Z",
+    "2027-02-14T08:00Z",
+    "2027-02-15T08:00Z",
+    "2027-02-16T08:00Z",
+    "2027-02-17T08:00Z",
+    "2027-02-18T08:00Z",
+    "2027-02-19T08:00Z",
+    "2027-02-20T08:00Z",
+    "2027-02-21T08:00Z",
+    "2027-02-22T08:00Z",
+    "2027-02-23T08:00Z",
+    "2027-02-24T08:00Z",
+    "2027-02-25T08:00Z",
+    "2027-02-26T08:00Z",
+    "2027-02-27T08:00Z",
+    "2027-02-28T08:00Z",
+    "2027-03-01T08:00Z",
+    "2027-03-02T08:00Z",
+    "2027-03-03T08:00Z",
+    "2027-03-04T08:00Z",
+    "2027-03-05T08:00Z",
+    "2027-03-06T08:00Z",
+    "2027-03-07T08:00Z"
+   ]
+  }
+ ],
+ "groups": [
+  "50"
+ ],
+ "events": [
+  {
+   "id": "401920196",
+   "uid": "s:40~l:41~e:401920196",
+   "date": "2026-11-25T17:00Z",
+   "name": "Penn State Abington Nittany Lions at Saint Joseph's Hawks",
+   "shortName": "PSAB @ JOES",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401920196",
+     "uid": "s:40~l:41~e:401920196~c:401920196",
+     "date": "2026-11-25T17:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "2150",
+      "fullName": "Michael J. Hagan '85 Arena",
+      "address": {
+       "city": "Philadelphia",
+       "state": "PA"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "2603",
+       "uid": "s:40~l:41~t:2603",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "2603",
+        "uid": "s:40~l:41~t:2603",
+        "location": "Saint Joseph's",
+        "name": "Hawks",
+        "abbreviation": "JOES",
+        "displayName": "Saint Joseph's Hawks",
+        "shortDisplayName": "Saint Joseph's",
+        "color": "9e1b32",
+        "alternateColor": "6c6f70",
+        "isActive": true,
+        "venue": {
+         "id": "2150"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2603.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2603.png",
+        "conferenceId": "3"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "3183",
+       "uid": "s:40~l:41~t:3183",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "3183",
+        "uid": "s:40~l:41~t:3183",
+        "location": "Penn State Abington",
+        "name": "Nittany Lions",
+        "abbreviation": "PSAB",
+        "displayName": "Penn State Abington Nittany Lions",
+        "shortDisplayName": "PSU Abington",
+        "isActive": false,
+        "venue": {
+         "id": "7558"
+        }
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 12:00 PM EST",
+       "shortDetail": "11/25 - 12:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-25T17:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 12:00 PM EST",
+     "shortDetail": "11/25 - 12:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401911311",
+   "uid": "s:40~l:41~e:401911311",
+   "date": "2026-11-25T19:00Z",
+   "name": "Johnson & Wales Griffins at Brown Bears",
+   "shortName": "JWU @ BRWN",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401911311",
+     "uid": "s:40~l:41~e:401911311~c:401911311",
+     "date": "2026-11-25T19:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "2036",
+      "fullName": "Pizzitola Sports Center",
+      "address": {
+       "city": "Providence",
+       "state": "RI"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "225",
+       "uid": "s:40~l:41~t:225",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "225",
+        "uid": "s:40~l:41~t:225",
+        "location": "Brown",
+        "name": "Bears",
+        "abbreviation": "BRWN",
+        "displayName": "Brown Bears",
+        "shortDisplayName": "Brown",
+        "color": "411e09",
+        "alternateColor": "949300",
+        "isActive": true,
+        "venue": {
+         "id": "2036"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/225.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/225.png",
+        "conferenceId": "12"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "353",
+       "uid": "s:40~l:41~t:353",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "353",
+        "uid": "s:40~l:41~t:353",
+        "location": "Johnson & Wales",
+        "name": "Griffins",
+        "abbreviation": "JWU",
+        "displayName": "Johnson & Wales Griffins",
+        "shortDisplayName": "J&W",
+        "isActive": false
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 2:00 PM EST",
+       "shortDetail": "11/25 - 2:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-25T19:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 2:00 PM EST",
+     "shortDetail": "11/25 - 2:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401921715",
+   "uid": "s:40~l:41~e:401921715",
+   "date": "2026-11-25T19:30Z",
+   "name": "Ole Miss Rebels at Arizona Wildcats",
+   "shortName": "MISS VS ARIZ",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401921715",
+     "uid": "s:40~l:41~e:401921715~c:401921715",
+     "date": "2026-11-25T19:30Z",
+     "attendance": 0,
+     "type": {
+      "id": "6",
+      "abbreviation": "TRNMNT"
+     },
+     "timeValid": true,
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "1943",
+      "fullName": "Lahaina Civic Center",
+      "address": {
+       "city": "Maui",
+       "state": "HI"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "12",
+       "uid": "s:40~l:41~t:12",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "12",
+        "uid": "s:40~l:41~t:12",
+        "location": "Arizona",
+        "name": "Wildcats",
+        "abbreviation": "ARIZ",
+        "displayName": "Arizona Wildcats",
+        "shortDisplayName": "Arizona",
+        "color": "cc0033",
+        "alternateColor": "003366",
+        "isActive": true,
+        "venue": {
+         "id": "1064"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/12.png",
+        "conferenceId": "8"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 8
+       }
+      },
+      {
+       "id": "145",
+       "uid": "s:40~l:41~t:145",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "145",
+        "uid": "s:40~l:41~t:145",
+        "location": "Ole Miss",
+        "name": "Rebels",
+        "abbreviation": "MISS",
+        "displayName": "Ole Miss Rebels",
+        "shortDisplayName": "Ole Miss",
+        "color": "13294b",
+        "alternateColor": "cf142b",
+        "isActive": true,
+        "venue": {
+         "id": "5168"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/145.png",
+        "conferenceId": "23"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 2:30 PM EST",
+       "shortDetail": "11/25 - 2:30 PM EST"
+      }
+     },
+     "tournamentId": 46,
+     "startDate": "2026-11-25T19:30Z",
+     "broadcast": "ESPN"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 2:30 PM EST",
+     "shortDetail": "11/25 - 2:30 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401926065",
+   "uid": "s:40~l:41~e:401926065",
+   "date": "2026-11-25T22:00Z",
+   "name": "Southern Jaguars at Nebraska Cornhuskers",
+   "shortName": "SOU @ NEB",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401926065",
+     "uid": "s:40~l:41~e:401926065~c:401926065",
+     "date": "2026-11-25T22:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "4569",
+      "fullName": "Pinnacle Bank Arena",
+      "address": {
+       "city": "Lincoln",
+       "state": "NE"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "158",
+       "uid": "s:40~l:41~t:158",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "158",
+        "uid": "s:40~l:41~t:158",
+        "location": "Nebraska",
+        "name": "Cornhuskers",
+        "abbreviation": "NEB",
+        "displayName": "Nebraska Cornhuskers",
+        "shortDisplayName": "Nebraska",
+        "color": "e31937",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "venue": {
+         "id": "4569"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/158.png",
+        "conferenceId": "7"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 21
+       }
+      },
+      {
+       "id": "2582",
+       "uid": "s:40~l:41~t:2582",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "2582",
+        "uid": "s:40~l:41~t:2582",
+        "location": "Southern",
+        "name": "Jaguars",
+        "abbreviation": "SOU",
+        "displayName": "Southern Jaguars",
+        "shortDisplayName": "Southern",
+        "color": "004B97",
+        "alternateColor": "ffc82d",
+        "isActive": true,
+        "venue": {
+         "id": "2210"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2582.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2582.png",
+        "conferenceId": "26"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 5:00 PM EST",
+       "shortDetail": "11/25 - 5:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-25T22:00Z",
+     "broadcast": "BTN"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 5:00 PM EST",
+     "shortDetail": "11/25 - 5:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401917182",
+   "uid": "s:40~l:41~e:401917182",
+   "date": "2026-11-25T22:00Z",
+   "name": "Memphis Tigers at Penn State Nittany Lions",
+   "shortName": "MEM VS PSU",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401917182",
+     "uid": "s:40~l:41~e:401917182~c:401917182",
+     "date": "2026-11-25T22:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "6",
+      "abbreviation": "TRNMNT"
+     },
+     "timeValid": true,
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "2761",
+      "fullName": "Imperial Arena",
+      "address": {
+       "city": "Nassau",
+       "state": "Bahamas"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "213",
+       "uid": "s:40~l:41~t:213",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "213",
+        "uid": "s:40~l:41~t:213",
+        "location": "Penn State",
+        "name": "Nittany Lions",
+        "abbreviation": "PSU",
+        "displayName": "Penn State Nittany Lions",
+        "shortDisplayName": "Penn State",
+        "color": "061440",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "venue": {
+         "id": "1942"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/213.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/213.png",
+        "conferenceId": "7"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "235",
+       "uid": "s:40~l:41~t:235",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "235",
+        "uid": "s:40~l:41~t:235",
+        "location": "Memphis",
+        "name": "Tigers",
+        "abbreviation": "MEM",
+        "displayName": "Memphis Tigers",
+        "shortDisplayName": "Memphis",
+        "color": "004991",
+        "alternateColor": "8e908f",
+        "isActive": true,
+        "venue": {
+         "id": "1392"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/235.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/235.png",
+        "conferenceId": "62"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 24
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 5:00 PM EST",
+       "shortDetail": "11/25 - 5:00 PM EST"
+      }
+     },
+     "tournamentId": 57,
+     "startDate": "2026-11-25T22:00Z",
+     "broadcast": "ESPNU"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 5:00 PM EST",
+     "shortDetail": "11/25 - 5:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401909720",
+   "uid": "s:40~l:41~e:401909720",
+   "date": "2026-11-25T23:00Z",
+   "name": "UAlbany Great Danes at Syracuse Orange",
+   "shortName": "UALB @ SYR",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401909720",
+     "uid": "s:40~l:41~e:401909720~c:401909720",
+     "date": "2026-11-25T23:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "1964",
+      "fullName": "JMA Wireless Dome",
+      "address": {
+       "city": "Syracuse",
+       "state": "NY"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "183",
+       "uid": "s:40~l:41~t:183",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "183",
+        "uid": "s:40~l:41~t:183",
+        "location": "Syracuse",
+        "name": "Orange",
+        "abbreviation": "SYR",
+        "displayName": "Syracuse Orange",
+        "shortDisplayName": "Syracuse",
+        "color": "000e54",
+        "alternateColor": "ff431b",
+        "isActive": true,
+        "venue": {
+         "id": "1964"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/183.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/183.png",
+        "conferenceId": "2"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "399",
+       "uid": "s:40~l:41~t:399",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "399",
+        "uid": "s:40~l:41~t:399",
+        "location": "UAlbany",
+        "name": "Great Danes",
+        "abbreviation": "UALB",
+        "displayName": "UAlbany Great Danes",
+        "shortDisplayName": "UAlbany",
+        "color": "3D2777",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "venue": {
+         "id": "1976"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/399.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/399.png",
+        "conferenceId": "1"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 6:00 PM EST",
+       "shortDetail": "11/25 - 6:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-25T23:00Z",
+     "broadcast": "ACCNX"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 6:00 PM EST",
+     "shortDetail": "11/25 - 6:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401909568",
+   "uid": "s:40~l:41~e:401909568",
+   "date": "2026-11-26T00:00Z",
+   "name": "UConn Huskies at Duke Blue Devils",
+   "shortName": "CONN VS DUKE",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401909568",
+     "uid": "s:40~l:41~e:401909568~c:401909568",
+     "date": "2026-11-26T00:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "5060",
+      "fullName": "T-Mobile Arena",
+      "address": {
+       "city": "Las Vegas",
+       "state": "NV"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "150",
+       "uid": "s:40~l:41~t:150",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "150",
+        "uid": "s:40~l:41~t:150",
+        "location": "Duke",
+        "name": "Blue Devils",
+        "abbreviation": "DUKE",
+        "displayName": "Duke Blue Devils",
+        "shortDisplayName": "Duke",
+        "color": "00539b",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "venue": {
+         "id": "1914"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/150.png",
+        "conferenceId": "2"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 16
+       }
+      },
+      {
+       "id": "41",
+       "uid": "s:40~l:41~t:41",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "41",
+        "uid": "s:40~l:41~t:41",
+        "location": "UConn",
+        "name": "Huskies",
+        "abbreviation": "CONN",
+        "displayName": "UConn Huskies",
+        "shortDisplayName": "UConn",
+        "color": "0c2340",
+        "alternateColor": "a2aaad",
+        "isActive": true,
+        "venue": {
+         "id": "1956"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/41.png",
+        "conferenceId": "4"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 10
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 7:00 PM EST",
+       "shortDetail": "11/25 - 7:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-26T00:00Z",
+     "broadcast": "Prime Video"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 7:00 PM EST",
+     "shortDetail": "11/25 - 7:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401929005",
+   "uid": "s:40~l:41~e:401929005",
+   "date": "2026-11-26T04:59Z",
+   "name": "Incarnate Word Cardinals at Hawai'i Rainbow Warriors",
+   "shortName": "UIW @ HAW",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401929005",
+     "uid": "s:40~l:41~e:401929005~c:401929005",
+     "date": "2026-11-26T04:59Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "540",
+      "fullName": "Stan Sheriff Center",
+      "address": {
+       "city": "Honolulu",
+       "state": "HI"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "62",
+       "uid": "s:40~l:41~t:62",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "62",
+        "uid": "s:40~l:41~t:62",
+        "location": "Hawai'i",
+        "name": "Rainbow Warriors",
+        "abbreviation": "HAW",
+        "displayName": "Hawai'i Rainbow Warriors",
+        "shortDisplayName": "Hawai'i",
+        "color": "005737",
+        "alternateColor": "000000",
+        "isActive": true,
+        "venue": {
+         "id": "540"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/62.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/62.png",
+        "conferenceId": "44"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "2916",
+       "uid": "s:40~l:41~t:2916",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "2916",
+        "uid": "s:40~l:41~t:2916",
+        "location": "Incarnate Word",
+        "name": "Cardinals",
+        "abbreviation": "UIW",
+        "displayName": "Incarnate Word Cardinals",
+        "shortDisplayName": "Incarnate Word",
+        "color": "000000",
+        "alternateColor": "080808",
+        "isActive": true,
+        "venue": {
+         "id": "4532"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2916.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2916.png",
+        "conferenceId": "25"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 11:59 PM EST",
+       "shortDetail": "11/25 - 11:59 PM EST"
+      }
+     },
+     "startDate": "2026-11-26T04:59Z",
+     "broadcast": "MW+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 11:59 PM EST",
+     "shortDetail": "11/25 - 11:59 PM EST"
+    }
+   }
+  }
+ ],
+ "provider": {
+  "id": "100",
+  "name": "DraftKings",
+  "priority": 1,
+  "logos": [
+   {
+    "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+    "rel": [
+     "light"
+    ]
+   },
+   {
+    "href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
+    "rel": [
+     "dark"
+    ]
+   }
+  ],
+  "displayName": "DraftKings"
+ },
+ "eventsDate": {
+  "date": "2026-11-25T15:00Z",
+  "seasonType": 2
+ }
+}

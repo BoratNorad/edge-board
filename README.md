@@ -1,10 +1,14 @@
 # Edge Board
 
-Kalshi and Polymarket game prices for NFL, college football (FBS) and NBA, set against ESPN's
+Kalshi and Polymarket game prices for NFL, college football (FBS), NBA and men's college basketball (Division I), set against ESPN's
 win probability (pregame matchup predictor, or live win probability once a game starts), ranked
 by expected value.
 
 ## Run it on your phone (Render, free)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/BoratNorad/edge-board)
+
+Or by hand:
 
 1. Put this folder in a GitHub repo.
 2. On render.com: New → Blueprint → pick the repo (it reads `render.yaml`).
@@ -34,17 +38,20 @@ Then on your phone (same Wi-Fi) open `http://<your-computer's-IP>:3000`.
 ## Data sources (public, no keys)
 
 - ESPN: `site.api.espn.com/.../scoreboard?dates=YYYYMMDD` (one day per request: date ranges now
-  return HTTP 400; college uses `groups=80`, FBS only) and `.../summary?event=`. Pregame:
+  return HTTP 400; college football uses `groups=80` (FBS), college basketball `groups=50` (all of Division I)) and `.../summary?event=`. Pregame:
   `predictor.homeTeam.gameProjection` (a percent string, e.g. "55.3"). Live: the scoreboard's
   `competitions[0].situation.lastPlay.probability.homeWinPercentage` (0–1), falling back to the last
   entry of the summary's `winprobability`.
-- Kalshi: `api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXNFLGAME | KXNCAAFGAME | KXNBAGAME`.
+- Kalshi: `api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXNFLGAME | KXNCAAFGAME | KXNBAGAME | KXNCAAMBGAME`.
   Prices are only `yes_ask_dollars` / `no_ask_dollars` strings ("0.7200"); `yes_sub_title` is the city or
   school ("Seattle", "Ohio St.", "Los Angeles C"). Game page: `kalshi.com/markets/<series>/<series-title-slug>/<event>`.
-- Polymarket: `gamma-api.polymarket.com/sports` (sport codes `nfl`, `cfb`, `nba`) for the series id, then
-  `/events?series_id=…` (needs `Accept-Encoding: gzip` above 50 results; Node's fetch sends it). The game
-  line is the market with `sportsMarketType` exactly `moneyline` (there are also `first_half_moneyline`,
-  `q1_moneyline`, …); `bestBid` / `bestAsk` are for the first outcome. Outcomes are nicknames ("Packers").
+- Polymarket: `gamma-api.polymarket.com/markets?sports_market_types=moneyline&tag_id=…&end_date_min=…&end_date_max=…`,
+  paged 100 at a time (Gamma caps pages at 100). Not `/events`: those carry every prop market, about 17 MB
+  per page for college basketball. Tags: NFL 450, CFB 100351, NBA 745; CBB's own tag (101178) returns nothing
+  here, so it uses 100639 ("games", every sport) and keeps slugs starting `cbb-`. `endDate` is the scheduled
+  start, so the window starts 8 hours back to keep live games. `bestBid` / `bestAsk` are for the first
+  outcome. Outcomes are nicknames for pro teams ("Packers"), school names for football ("Ohio State") and
+  "School Nickname" for basketball ("Hawaii Rainbow Warriors").
 
 These are unofficial for ESPN and can change without notice. If a league shows a load error or
 few matches, check the field names in `server.js` first: series tickers in `LEAGUES`,
