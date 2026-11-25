@@ -75,6 +75,32 @@ const JOBS = {
     delete month.leagues;
     save('espn-nhl-month.json', month);
   },
+  async soccer() {
+    // EPL end to end (ESPN week, football-data files, Kalshi, Polymarket) plus Bundesliga markets for names.
+    const X = require('../lib/models/soccer-xg');
+    for (const key of ['epl', 'bundesliga']) {
+      const S = SPORTS[key];
+      const evs = new Map();
+      for (let i = 0; i <= 7; i++) {
+        const d = ET.format(new Date(Date.now() + i * 864e5)).replace(/-/g, '');
+        for (const e of (await get(`${ESPN}/${S.schedule.path}/scoreboard?dates=${d}&limit=500`)).events || []) evs.set(e.id, e);
+      }
+      const pre = [...evs.values()].filter(e => e.status.type.state === 'pre').map(slimEspn);
+      save(`espn-${key}-scoreboard.json`, { events: pre });
+      // Keep only markets inside the ESPN window (later ones can't match anything).
+      const last = Math.max(...pre.map(e => Date.parse(e.date))) + 864e5;
+      const { kalshiDay, polyTime } = require('../lib/util');
+      const km = await get(`${KALSHI}/markets?series_ticker=${S.kalshi[0].series}&status=open&limit=1000`);
+      km.markets = km.markets.filter(m => Date.parse(kalshiDay(m.event_ticker) + 'T12:00:00Z') <= last);
+      km.cursor = '';
+      save(`kalshi-${key}-week.json`, km);
+      save(`poly-${key}-week.json`, (await polyWindow(S.poly.tag, 8))
+        .filter(m => m.slug.startsWith(S.poly.prefix + '-') && polyTime(m.gameStartTime).getTime() <= last).map(slimMarket));
+    }
+    const [cur, prev] = X.seasonCodes();
+    save(`fd-E0-${cur}.csv`, await get(`https://football-data.co.uk/mmz4281/${cur}/E0.csv`, true));
+    save(`fd-E0-${prev}.csv`, await get(`https://football-data.co.uk/mmz4281/${prev}/E0.csv`, true));
+  },
 };
 
 (async () => {

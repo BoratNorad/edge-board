@@ -387,6 +387,100 @@ async function nhl() {
   assert.deepStrictEqual(E.seasonMonths(new Date('2026-11-24T12:00:00Z')), ['202510', '202511', '202512', '202601', '202602', '202603', '202604', '202605', '202606', '202610', '202611']);
 }
 
+/* ---------- 7. soccer: Edge Board xG model and club-name matching ---------- */
+
+function soccerFetch() {
+  // football-data: serve the newest saved season for the "current" request and the older for "previous",
+  // so the test keeps working after the season codes roll over.
+  const fdFiles = fs.readdirSync(FIX).filter(f => /^fd-E0-\d{4}\.csv$/.test(f)).sort();
+  const { seasonCodes } = require('../lib/models/soccer-xg');
+  const [cur, prev] = seasonCodes();
+  const fdText = code => {
+    const f = fdFiles.includes(`fd-E0-${code}.csv`) ? `fd-E0-${code}.csv` : code === cur ? fdFiles[fdFiles.length - 1] : code === prev ? fdFiles[0] : null;
+    return f ? fs.readFileSync(path.join(FIX, f), 'utf8') : null;
+  };
+  const notFound = { ok: false, status: 404, text: async () => '' };
+  return async url => {
+    const u = new URL(url);
+    if (u.host === 'site.api.espn.com') return reply(fx(`espn-${u.pathname.includes('eng.1') ? 'epl' : 'bundesliga'}-scoreboard.json`));
+    if (u.host === 'football-data.co.uk') {
+      if (!u.pathname.endsWith('/E0.csv')) return notFound;
+      const body = fdText(u.pathname.split('/')[2]);
+      return body ? reply(body) : notFound;
+    }
+    if (u.host === 'api.elections.kalshi.com') return reply(fx(`kalshi-${u.searchParams.get('series_ticker') === 'KXEPLGAME' ? 'epl' : 'bundesliga'}-week.json`));
+    return reply(fx(`poly-${u.searchParams.get('tag_id') === '82' ? 'epl' : 'bundesliga'}-week.json`));
+  };
+}
+
+async function soccer() {
+  const S = freshServer();
+  const X = require('../lib/models/soccer-xg');
+  const csv = f => fs.readFileSync(path.join(FIX, f), 'utf8');
+  const cur = X.matches(X.parseCSV(csv('fd-E0-2627.csv')));
+  assert.ok(cur.length >= 100, 'real season file parsed');
+  assert.ok(cur.some(m => m.hy !== m.hg), 'expected goals are blended in where the file has them');
+  const both = X.matches([...X.parseCSV(csv('fd-E0-2627.csv')), ...X.parseCSV(csv('fd-E0-2526.csv'))]);
+  const m = X.fit(both, Date.parse('2026-11-25'));
+  assert.ok(m.H > 1.05 && m.H < 1.5, `home advantage ${m.H}`);
+  assert.ok(m.base > 0.9 && m.base < 1.7, `base rate ${m.base}`);
+  const p = X.predict(m, 'Arsenal', 'Man City', false);
+  near(p.home + p.draw + p.away, 1, 'three outcomes sum to 1');
+  assert.ok(p.draw > 0.18 && p.draw < 0.35, `draw ${p.draw}`);
+  assert.ok(X.predict(m, 'Arsenal', 'Man City', true).home < p.home, 'neutral venue removes home advantage');
+  // Dixon–Coles adds draw probability compared with independent Poisson.
+  const pois = (l, k) => { let x = Math.exp(-l); for (let i = 1; i <= k; i++) x *= l / i; return x; };
+  let plainDraw = 0; for (let i = 0; i <= 10; i++) plainDraw += pois(1.3, i) * pois(1.1, i);
+  assert.ok(X.outcome(1.3, 1.1).draw > plainDraw, 'low-score correction raises the draw');
+  assert.deepStrictEqual(X.seasonCodes(new Date('2026-11-24T12:00:00Z')), ['2627', '2526']);
+  assert.deepStrictEqual(X.seasonCodes(new Date('2027-03-01T12:00:00Z')), ['2627', '2526']);
+  assert.deepStrictEqual(X.seasonCodes(new Date('2027-08-10T12:00:00Z')), ['2728', '2627']);
+
+  // Full EPL board on real data; Bundesliga has no football-data fixture, so its model fails on its own.
+  global.fetch = soccerFetch();
+  const b = await S.buildBoard({ epl: S.SPORTS.epl, bundesliga: S.SPORTS.bundesliga });
+  const g = (lg, a, h) => b.games.find(x => x.league === lg && x.away.abbr === a && x.home.abbr === h);
+  assert.deepStrictEqual(b.stats.epl, { games: 11, models: { 'soccer-xg': 11 }, kalshi: { listed: 19, matched: 11 }, poly: { listed: 15, matched: 11 } });
+  assert.deepStrictEqual(b.errors, ['Bundesliga: Edge Board xG unavailable (HTTP 404 from football-data.co.uk)']);
+  assert.deepStrictEqual(b.stats.bundesliga, { games: 9, models: { 'soccer-xg': 0 }, kalshi: { listed: 9, matched: 9 }, poly: { listed: 9, matched: 9 } });
+  const nfo = g('epl', 'CHE', 'NFO');
+  const mm = nfo.models['soccer-xg'];
+  near(mm.home + mm.draw + mm.away, 1, 'model sums to 1');
+  assert.strictEqual(mm.marketDerived, false);
+  assert.strictEqual(nfo.kind, 'three');
+  assert.ok(!nfo.espn, 'no two-way alias on a three-way game');
+  assert.strictEqual(nfo.kalshi.home.label, 'Nottingham Forest');
+  assert.strictEqual(nfo.kalshi.draw.via, 'yes');
+  assert.strictEqual(nfo.poly.home.label, 'Nottingham Forest FC');
+  assert.ok(nfo.poly.draw.ask > 0 && nfo.poly.draw.ask < 1);
+  assert.strictEqual(g('epl', 'MNC', 'ARS').kalshi.away.label, 'Manchester City');
+  // Bundesliga labels: numbers, legal forms and German spellings all resolve to the right clubs.
+  assert.strictEqual(g('bundesliga', 'ELV', 'KOE').poly.home.label, '1. FC Köln');
+  assert.strictEqual(g('bundesliga', 'ELV', 'KOE').poly.away.label, 'SV 07 Elversberg');
+  assert.strictEqual(g('bundesliga', 'B04', 'DOR').poly.home.label, 'BV Borussia 09 Dortmund');
+  assert.strictEqual(g('bundesliga', 'MUN', 'HSV').poly.away.label, 'FC Bayern München');
+  assert.strictEqual(g('bundesliga', 'RBL', 'SCF').kalshi.away.label, 'Leipzig');
+
+  // Club names that must (not) match.
+  const { soccerScore, matchSoccer } = require('../lib/names');
+  const T = (name, short) => ({ name, short: short || name, location: name });
+  const cases = [
+    ['Los Angeles FC', T('LAFC'), 3], ['Los Angeles FC', T('LA Galaxy'), 0], ['Los Angeles F', T('LAFC'), 3], ['Los Angeles F', T('LA Galaxy'), 0],
+    ['Los Angeles Galaxy', T('LA Galaxy'), 3], ['Los Angeles Galaxy', T('LAFC'), 0],
+    ['Man City', T('Manchester City'), 2], ['Man City', T('Manchester United'), 0], ['Milan', T('AC Milan'), 3], ['Milan', T('Internazionale'), 0],
+    ['Inter', T('Internazionale'), 3], ['Real Madrid CF', T('Real Betis'), 0], ['Deportivo Alavés', T('Alavés'), 3], ['Real Racing Club', T('Racing Santander'), 3],
+    ['Stade Brestois 29', T('Brest'), 3], ['Stade Rennais FC 1901', T('Stade Rennais'), 3], ['Olympique Lyonnais', T('Lyon'), 3], ['Olympique de Marseille', T('Lyon'), 0],
+    ['Saint Louis', T('St. Louis CITY SC'), 3], ["Nott'm Forest", T('Nottingham Forest'), 3], ['Wolves', T('Wolverhampton Wanderers'), 3],
+  ];
+  const wrong = cases.filter(([l, t, w]) => soccerScore(l, t) !== w).map(([l, t, w]) => `${l} -> ${t.name}: ${soccerScore(l, t)} want ${w}`);
+  assert.deepStrictEqual(wrong, []);
+  // "Manchester" alone fits both Manchester clubs on the same day: no match rather than a guess.
+  const day = '2026-11-28';
+  const games = [{ day, home: T('Manchester City'), away: T('Leeds United') }, { day, home: T('Manchester United'), away: T('Brentford') }];
+  assert.strictEqual(matchSoccer(['Manchester', 'Leeds'], day, games), null);
+  assert.strictEqual(matchSoccer(['Man City', 'Leeds'], day, games).game, games[0]);
+}
+
 /* ---------- 4. plumbing: isolation and caching ---------- */
 
 async function plumbing() {
@@ -428,6 +522,7 @@ async function plumbing() {
   await section('isolation and caching', plumbing);
   await section('three-way pricing', threeWay);
   await section('NHL: MoneyPuck and Elo', nhl);
+  await section('soccer: xG model and club names', soccer);
   if (failures) { console.error(`${failures} section(s) failed`); process.exit(1); }
   console.log('All checks passed');
 })();
