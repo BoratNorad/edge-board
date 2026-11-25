@@ -1,0 +1,1492 @@
+{
+ "leagues": [
+  {
+   "id": "90",
+   "uid": "s:70~l:90",
+   "name": "National Hockey League",
+   "abbreviation": "NHL",
+   "slug": "nhl",
+   "season": {
+    "year": 2027,
+    "startDate": "2026-09-15T07:00Z",
+    "endDate": "2027-07-01T06:59Z",
+    "displayName": "2026-27",
+    "type": {
+     "id": "2",
+     "type": 2,
+     "name": "Regular Season",
+     "abbreviation": "reg"
+    }
+   },
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "lastUpdated": "2018-06-05T12:07Z"
+    },
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/leagues/500-dark/nhl.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "dark"
+     ],
+     "lastUpdated": "2021-08-10T20:37Z"
+    }
+   ],
+   "calendarType": "day",
+   "calendarIsWhitelist": true,
+   "calendarStartDate": "2026-09-15T07:00Z",
+   "calendarEndDate": "2027-07-01T06:59Z",
+   "calendar": [
+    "2026-09-19T07:00Z",
+    "2026-09-20T07:00Z",
+    "2026-09-21T07:00Z",
+    "2026-09-22T07:00Z",
+    "2026-09-23T07:00Z",
+    "2026-09-24T07:00Z",
+    "2026-09-25T07:00Z",
+    "2026-09-26T07:00Z",
+    "2026-09-29T07:00Z",
+    "2026-09-30T07:00Z",
+    "2026-10-01T07:00Z",
+    "2026-10-02T07:00Z",
+    "2026-10-03T07:00Z",
+    "2026-10-04T07:00Z",
+    "2026-10-05T07:00Z",
+    "2026-10-06T07:00Z",
+    "2026-10-07T07:00Z",
+    "2026-10-08T07:00Z",
+    "2026-10-09T07:00Z",
+    "2026-10-10T07:00Z",
+    "2026-10-11T07:00Z",
+    "2026-10-12T07:00Z",
+    "2026-10-13T07:00Z",
+    "2026-10-14T07:00Z",
+    "2026-10-15T07:00Z",
+    "2026-10-16T07:00Z",
+    "2026-10-17T07:00Z",
+    "2026-10-18T07:00Z",
+    "2026-10-19T07:00Z",
+    "2026-10-20T07:00Z",
+    "2026-10-21T07:00Z",
+    "2026-10-22T07:00Z",
+    "2026-10-23T07:00Z",
+    "2026-10-24T07:00Z",
+    "2026-10-25T07:00Z",
+    "2026-10-26T07:00Z",
+    "2026-10-27T07:00Z",
+    "2026-10-28T07:00Z",
+    "2026-10-29T07:00Z",
+    "2026-10-30T07:00Z",
+    "2026-10-31T07:00Z",
+    "2026-11-01T07:00Z",
+    "2026-11-02T08:00Z",
+    "2026-11-03T08:00Z",
+    "2026-11-04T08:00Z",
+    "2026-11-05T08:00Z",
+    "2026-11-06T08:00Z",
+    "2026-11-07T08:00Z",
+    "2026-11-08T08:00Z",
+    "2026-11-09T08:00Z",
+    "2026-11-10T08:00Z",
+    "2026-11-11T08:00Z",
+    "2026-11-12T08:00Z",
+    "2026-11-13T08:00Z",
+    "2026-11-14T08:00Z",
+    "2026-11-15T08:00Z",
+    "2026-11-16T08:00Z",
+    "2026-11-17T08:00Z",
+    "2026-11-18T08:00Z",
+    "2026-11-19T08:00Z",
+    "2026-11-21T08:00Z",
+    "2026-11-22T08:00Z",
+    "2026-11-23T08:00Z",
+    "2026-11-24T08:00Z",
+    "2026-11-25T08:00Z",
+    "2026-11-27T08:00Z",
+    "2026-11-28T08:00Z",
+    "2026-11-29T08:00Z",
+    "2026-11-30T08:00Z",
+    "2026-12-01T08:00Z",
+    "2026-12-02T08:00Z",
+    "2026-12-03T08:00Z",
+    "2026-12-04T08:00Z",
+    "2026-12-05T08:00Z",
+    "2026-12-06T08:00Z",
+    "2026-12-07T08:00Z",
+    "2026-12-08T08:00Z",
+    "2026-12-09T08:00Z",
+    "2026-12-10T08:00Z",
+    "2026-12-11T08:00Z",
+    "2026-12-12T08:00Z",
+    "2026-12-13T08:00Z",
+    "2026-12-14T08:00Z",
+    "2026-12-15T08:00Z",
+    "2026-12-16T08:00Z",
+    "2026-12-17T08:00Z",
+    "2026-12-18T08:00Z",
+    "2026-12-19T08:00Z",
+    "2026-12-20T08:00Z",
+    "2026-12-21T08:00Z",
+    "2026-12-22T08:00Z",
+    "2026-12-26T08:00Z",
+    "2026-12-27T08:00Z",
+    "2026-12-28T08:00Z",
+    "2026-12-29T08:00Z",
+    "2026-12-30T08:00Z",
+    "2026-12-31T08:00Z",
+    "2027-01-01T08:00Z",
+    "2027-01-02T08:00Z",
+    "2027-01-03T08:00Z",
+    "2027-01-04T08:00Z",
+    "2027-01-05T08:00Z",
+    "2027-01-06T08:00Z",
+    "2027-01-07T08:00Z",
+    "2027-01-08T08:00Z",
+    "2027-01-09T08:00Z",
+    "2027-01-10T08:00Z",
+    "2027-01-11T08:00Z",
+    "2027-01-12T08:00Z",
+    "2027-01-13T08:00Z",
+    "2027-01-14T08:00Z",
+    "2027-01-15T08:00Z",
+    "2027-01-16T08:00Z",
+    "2027-01-17T08:00Z",
+    "2027-01-18T08:00Z",
+    "2027-01-19T08:00Z",
+    "2027-01-20T08:00Z",
+    "2027-01-21T08:00Z",
+    "2027-01-22T08:00Z",
+    "2027-01-23T08:00Z",
+    "2027-01-24T08:00Z",
+    "2027-01-25T08:00Z",
+    "2027-01-26T08:00Z",
+    "2027-01-27T08:00Z",
+    "2027-01-28T08:00Z",
+    "2027-01-29T08:00Z",
+    "2027-01-30T08:00Z",
+    "2027-01-31T08:00Z",
+    "2027-02-01T08:00Z",
+    "2027-02-02T08:00Z",
+    "2027-02-03T08:00Z",
+    "2027-02-08T08:00Z",
+    "2027-02-09T08:00Z",
+    "2027-02-10T08:00Z",
+    "2027-02-11T08:00Z",
+    "2027-02-12T08:00Z",
+    "2027-02-13T08:00Z",
+    "2027-02-14T08:00Z",
+    "2027-02-15T08:00Z",
+    "2027-02-16T08:00Z",
+    "2027-02-17T08:00Z",
+    "2027-02-18T08:00Z",
+    "2027-02-19T08:00Z",
+    "2027-02-20T08:00Z",
+    "2027-02-21T08:00Z",
+    "2027-02-22T08:00Z",
+    "2027-02-23T08:00Z",
+    "2027-02-24T08:00Z",
+    "2027-02-25T08:00Z",
+    "2027-02-26T08:00Z",
+    "2027-02-27T08:00Z",
+    "2027-02-28T08:00Z",
+    "2027-03-01T08:00Z",
+    "2027-03-02T08:00Z",
+    "2027-03-03T08:00Z",
+    "2027-03-04T08:00Z",
+    "2027-03-05T08:00Z",
+    "2027-03-06T08:00Z",
+    "2027-03-07T08:00Z",
+    "2027-03-08T08:00Z",
+    "2027-03-09T08:00Z",
+    "2027-03-10T08:00Z",
+    "2027-03-11T08:00Z",
+    "2027-03-12T08:00Z",
+    "2027-03-13T08:00Z",
+    "2027-03-14T08:00Z",
+    "2027-03-15T07:00Z",
+    "2027-03-16T07:00Z",
+    "2027-03-17T07:00Z",
+    "2027-03-18T07:00Z",
+    "2027-03-19T07:00Z",
+    "2027-03-20T07:00Z",
+    "2027-03-21T07:00Z",
+    "2027-03-22T07:00Z",
+    "2027-03-23T07:00Z",
+    "2027-03-24T07:00Z",
+    "2027-03-25T07:00Z",
+    "2027-03-26T07:00Z",
+    "2027-03-27T07:00Z",
+    "2027-03-28T07:00Z",
+    "2027-03-29T07:00Z",
+    "2027-03-30T07:00Z",
+    "2027-03-31T07:00Z",
+    "2027-04-01T07:00Z",
+    "2027-04-02T07:00Z",
+    "2027-04-03T07:00Z",
+    "2027-04-04T07:00Z",
+    "2027-04-05T07:00Z",
+    "2027-04-06T07:00Z",
+    "2027-04-07T07:00Z",
+    "2027-04-08T07:00Z",
+    "2027-04-09T07:00Z",
+    "2027-04-10T07:00Z"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "401892781",
+   "uid": "s:70~l:90~e:401892781",
+   "date": "2026-11-26T00:00Z",
+   "name": "Winnipeg Jets at Boston Bruins",
+   "shortName": "WPG @ BOS",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401892781",
+     "uid": "s:70~l:90~e:401892781~c:401892781",
+     "date": "2026-11-26T00:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "1824",
+      "fullName": "TD Garden",
+      "address": {
+       "city": "Boston",
+       "state": "MA",
+       "country": "USA"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "1",
+       "uid": "s:70~l:90~t:1",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "1",
+        "uid": "s:70~l:90~t:1",
+        "location": "Boston",
+        "name": "Bruins",
+        "abbreviation": "BOS",
+        "displayName": "Boston Bruins",
+        "shortDisplayName": "Bruins",
+        "color": "231f20",
+        "alternateColor": "fdb71a",
+        "isActive": true,
+        "venue": {
+         "id": "1824"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/bos.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/bos.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 4712036,
+         "athlete": {
+          "id": "4712036",
+          "fullName": "Jeremy Swayman",
+          "displayName": "Jeremy Swayman",
+          "shortName": "J. Swayman",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/4712036"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/4712036.png",
+          "jersey": "1",
+          "position": "G",
+          "team": {
+           "id": "1"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "28",
+       "uid": "s:70~l:90~t:28",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "28",
+        "uid": "s:70~l:90~t:28",
+        "location": "Winnipeg",
+        "name": "Jets",
+        "abbreviation": "WPG",
+        "displayName": "Winnipeg Jets",
+        "shortDisplayName": "Jets",
+        "color": "002d62",
+        "alternateColor": "c41230",
+        "isActive": true,
+        "venue": {
+         "id": "1827"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/wpg.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 4268767,
+         "athlete": {
+          "id": "4268767",
+          "fullName": "Stuart Skinner",
+          "displayName": "Stuart Skinner",
+          "shortName": "S. Skinner",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/4268767"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/4268767.png",
+          "jersey": "74",
+          "position": "G",
+          "team": {
+           "id": "28"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 7:00 PM EST",
+       "shortDetail": "11/25 - 7:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-26T00:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 7:00 PM EST",
+     "shortDetail": "11/25 - 7:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401892782",
+   "uid": "s:70~l:90~e:401892782",
+   "date": "2026-11-26T00:00Z",
+   "name": "New York Rangers at Buffalo Sabres",
+   "shortName": "NYR @ BUF",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401892782",
+     "uid": "s:70~l:90~e:401892782~c:401892782",
+     "date": "2026-11-26T00:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "1848",
+      "fullName": "KeyBank Center",
+      "address": {
+       "city": "Buffalo",
+       "state": "NY",
+       "country": "USA"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "2",
+       "uid": "s:70~l:90~t:2",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "2",
+        "uid": "s:70~l:90~t:2",
+        "location": "Buffalo",
+        "name": "Sabres",
+        "abbreviation": "BUF",
+        "displayName": "Buffalo Sabres",
+        "shortDisplayName": "Sabres",
+        "color": "00468b",
+        "alternateColor": "fdb71a",
+        "isActive": true,
+        "venue": {
+         "id": "1848"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/buf.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/buf.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 3654006,
+         "athlete": {
+          "id": "3654006",
+          "fullName": "Alex Lyon",
+          "displayName": "Alex Lyon",
+          "shortName": "A. Lyon",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/3654006"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/3654006.png",
+          "jersey": "34",
+          "position": "G",
+          "team": {
+           "id": "2"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "13",
+       "uid": "s:70~l:90~t:13",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "13",
+        "uid": "s:70~l:90~t:13",
+        "location": "New York",
+        "name": "Rangers",
+        "abbreviation": "NYR",
+        "displayName": "New York Rangers",
+        "shortDisplayName": "Rangers",
+        "color": "0056ae",
+        "alternateColor": "e51937",
+        "isActive": true,
+        "venue": {
+         "id": "1830"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/nyr.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 3069266,
+         "athlete": {
+          "id": "3069266",
+          "fullName": "Joonas Korpisalo",
+          "displayName": "Joonas Korpisalo",
+          "shortName": "J. Korpisalo",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/3069266"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/3069266.png",
+          "jersey": "70",
+          "position": "G",
+          "team": {
+           "id": "13"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 7:00 PM EST",
+       "shortDetail": "11/25 - 7:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-26T00:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 7:00 PM EST",
+     "shortDetail": "11/25 - 7:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401892783",
+   "uid": "s:70~l:90~e:401892783",
+   "date": "2026-11-26T00:00Z",
+   "name": "Carolina Hurricanes at Tampa Bay Lightning",
+   "shortName": "CAR @ TB",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401892783",
+     "uid": "s:70~l:90~e:401892783~c:401892783",
+     "date": "2026-11-26T00:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "1396",
+      "fullName": "Benchmark International Arena",
+      "address": {
+       "city": "Tampa",
+       "state": "FL",
+       "country": "USA"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "20",
+       "uid": "s:70~l:90~t:20",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "20",
+        "uid": "s:70~l:90~t:20",
+        "location": "Tampa Bay",
+        "name": "Lightning",
+        "abbreviation": "TB",
+        "displayName": "Tampa Bay Lightning",
+        "shortDisplayName": "Lightning",
+        "color": "003e7e",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "venue": {
+         "id": "1396"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/tb.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 2976847,
+         "athlete": {
+          "id": "2976847",
+          "fullName": "Andrei Vasilevskiy",
+          "displayName": "Andrei Vasilevskiy",
+          "shortName": "A. Vasilevskiy",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/2976847"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/2976847.png",
+          "jersey": "88",
+          "position": "G",
+          "team": {
+           "id": "20"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "7",
+       "uid": "s:70~l:90~t:7",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "7",
+        "uid": "s:70~l:90~t:7",
+        "location": "Carolina",
+        "name": "Hurricanes",
+        "abbreviation": "CAR",
+        "displayName": "Carolina Hurricanes",
+        "shortDisplayName": "Hurricanes",
+        "color": "e30426",
+        "alternateColor": "000000",
+        "isActive": true,
+        "venue": {
+         "id": "999"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/car.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 4565259,
+         "athlete": {
+          "id": "4565259",
+          "fullName": "Pyotr Kochetkov",
+          "displayName": "Pyotr Kochetkov",
+          "shortName": "P. Kochetkov",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/4565259"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/4565259.png",
+          "jersey": "52",
+          "position": "G",
+          "team": {
+           "id": "7"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 7:00 PM EST",
+       "shortDetail": "11/25 - 7:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-26T00:00Z",
+     "broadcast": "TNT/truTV"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 7:00 PM EST",
+     "shortDetail": "11/25 - 7:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401892784",
+   "uid": "s:70~l:90~e:401892784",
+   "date": "2026-11-26T00:00Z",
+   "name": "Ottawa Senators at Florida Panthers",
+   "shortName": "OTT @ FLA",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401892784",
+     "uid": "s:70~l:90~e:401892784~c:401892784",
+     "date": "2026-11-26T00:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "1840",
+      "fullName": "Amerant Bank Arena",
+      "address": {
+       "city": "Sunrise",
+       "state": "FL",
+       "country": "USA"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "26",
+       "uid": "s:70~l:90~t:26",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "26",
+        "uid": "s:70~l:90~t:26",
+        "location": "Florida",
+        "name": "Panthers",
+        "abbreviation": "FLA",
+        "displayName": "Florida Panthers",
+        "shortDisplayName": "Panthers",
+        "color": "e51937",
+        "alternateColor": "002d62",
+        "isActive": true,
+        "venue": {
+         "id": "1840"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/fla.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 5452,
+         "athlete": {
+          "id": "5452",
+          "fullName": "Jacob Markstrom",
+          "displayName": "Jacob Markstrom",
+          "shortName": "J. Markstrom",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/5452"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/5452.png",
+          "jersey": "25",
+          "position": "G",
+          "team": {
+           "id": "26"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "14",
+       "uid": "s:70~l:90~t:14",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "14",
+        "uid": "s:70~l:90~t:14",
+        "location": "Ottawa",
+        "name": "Senators",
+        "abbreviation": "OTT",
+        "displayName": "Ottawa Senators",
+        "shortDisplayName": "Senators",
+        "color": "dd1a32",
+        "alternateColor": "b79257",
+        "isActive": true,
+        "venue": {
+         "id": "1832"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ott.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/ott.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 3069285,
+         "athlete": {
+          "id": "3069285",
+          "fullName": "Linus Ullmark",
+          "displayName": "Linus Ullmark",
+          "shortName": "L. Ullmark",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/3069285"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/3069285.png",
+          "jersey": "35",
+          "position": "G",
+          "team": {
+           "id": "14"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 7:00 PM EST",
+       "shortDetail": "11/25 - 7:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-26T00:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 7:00 PM EST",
+     "shortDetail": "11/25 - 7:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401892785",
+   "uid": "s:70~l:90~e:401892785",
+   "date": "2026-11-26T00:00Z",
+   "name": "St. Louis Blues at New York Islanders",
+   "shortName": "STL @ NYI",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401892785",
+     "uid": "s:70~l:90~e:401892785~c:401892785",
+     "date": "2026-11-26T00:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "7226",
+      "fullName": "UBS Arena",
+      "address": {
+       "city": "Elmont",
+       "state": "NY",
+       "country": "USA"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "12",
+       "uid": "s:70~l:90~t:12",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "12",
+        "uid": "s:70~l:90~t:12",
+        "location": "New York",
+        "name": "Islanders",
+        "abbreviation": "NYI",
+        "displayName": "New York Islanders",
+        "shortDisplayName": "Islanders",
+        "color": "00529b",
+        "alternateColor": "f47d31",
+        "isActive": true,
+        "venue": {
+         "id": "7226"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyi.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/nyi.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 3151981,
+         "athlete": {
+          "id": "3151981",
+          "fullName": "Ilya Sorokin",
+          "displayName": "Ilya Sorokin",
+          "shortName": "I. Sorokin",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/3151981"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/3151981.png",
+          "jersey": "30",
+          "position": "G",
+          "team": {
+           "id": "12"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "19",
+       "uid": "s:70~l:90~t:19",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "19",
+        "uid": "s:70~l:90~t:19",
+        "location": "St. Louis",
+        "name": "Blues",
+        "abbreviation": "STL",
+        "displayName": "St. Louis Blues",
+        "shortDisplayName": "Blues",
+        "color": "0070b9",
+        "alternateColor": "fdb71a",
+        "isActive": true,
+        "venue": {
+         "id": "1839"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/stl.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/stl.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 4587909,
+         "athlete": {
+          "id": "4587909",
+          "fullName": "Joel Hofer",
+          "displayName": "Joel Hofer",
+          "shortName": "J. Hofer",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/4587909"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/4587909.png",
+          "jersey": "30",
+          "position": "G",
+          "team": {
+           "id": "19"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 7:00 PM EST",
+       "shortDetail": "11/25 - 7:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-26T00:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 7:00 PM EST",
+     "shortDetail": "11/25 - 7:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401892786",
+   "uid": "s:70~l:90~e:401892786",
+   "date": "2026-11-26T00:00Z",
+   "name": "Calgary Flames at Pittsburgh Penguins",
+   "shortName": "CGY @ PIT",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401892786",
+     "uid": "s:70~l:90~e:401892786~c:401892786",
+     "date": "2026-11-26T00:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "venue": {
+      "id": "1837",
+      "fullName": "PPG Paints Arena",
+      "address": {
+       "city": "Pittsburgh",
+       "state": "PA",
+       "country": "USA"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "16",
+       "uid": "s:70~l:90~t:16",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "16",
+        "uid": "s:70~l:90~t:16",
+        "location": "Pittsburgh",
+        "name": "Penguins",
+        "abbreviation": "PIT",
+        "displayName": "Pittsburgh Penguins",
+        "shortDisplayName": "Penguins",
+        "color": "000000",
+        "alternateColor": "fdb71a",
+        "isActive": true,
+        "venue": {
+         "id": "1837"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/pit.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/pit.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 4576894,
+         "athlete": {
+          "id": "4576894",
+          "fullName": "Arturs Silovs",
+          "displayName": "Arturs Silovs",
+          "shortName": "A. Silovs",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/4576894"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/4576894.png",
+          "jersey": "37",
+          "position": "G",
+          "team": {
+           "id": "16"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "3",
+       "uid": "s:70~l:90~t:3",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "3",
+        "uid": "s:70~l:90~t:3",
+        "location": "Calgary",
+        "name": "Flames",
+        "abbreviation": "CGY",
+        "displayName": "Calgary Flames",
+        "shortDisplayName": "Flames",
+        "color": "dd1a32",
+        "alternateColor": "000000",
+        "isActive": true,
+        "venue": {
+         "id": "1843"
+        },
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nhl/500-dark/scoreboard/cgy.png"
+       },
+       "score": "0",
+       "probables": [
+        {
+         "name": "probableStartingGoalie",
+         "displayName": "Probable Starting Goalie",
+         "shortDisplayName": "Starter",
+         "abbreviation": "SG",
+         "playerId": 4587952,
+         "athlete": {
+          "id": "4587952",
+          "fullName": "Dustin Wolf",
+          "displayName": "Dustin Wolf",
+          "shortName": "D. Wolf",
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop",
+             "athlete"
+            ],
+            "href": "https://www.espn.com/nhl/player/_/id/4587952"
+           }
+          ],
+          "headshot": "https://a.espncdn.com/i/headshots/nhl/players/full/4587952.png",
+          "jersey": "32",
+          "position": "G",
+          "team": {
+           "id": "3"
+          }
+         },
+         "status": {
+          "id": "101",
+          "name": "Expected",
+          "type": "expected",
+          "abbreviation": "Expected"
+         },
+         "statistics": [],
+         "record": ""
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, November 25th at 7:00 PM EST",
+       "shortDetail": "11/25 - 7:00 PM EST"
+      }
+     },
+     "startDate": "2026-11-26T00:00Z",
+     "broadcast": "ESPN+"
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, November 25th at 7:00 PM EST",
+     "shortDetail": "11/25 - 7:00 PM EST"
+    }
+   }
+  }
+ ],
+ "provider": {
+  "id": "100",
+  "name": "DraftKings",
+  "priority": 1,
+  "logos": [
+   {
+    "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+    "rel": [
+     "light"
+    ]
+   },
+   {
+    "href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
+    "rel": [
+     "dark"
+    ]
+   }
+  ],
+  "displayName": "DraftKings"
+ }
+}

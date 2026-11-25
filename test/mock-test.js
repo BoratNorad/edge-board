@@ -31,6 +31,8 @@ async function section(name, fn) {
   try { await fn(); console.log(`ok   ${name}`); }
   catch (e) { failures++; console.error(`FAIL ${name}\n`, e); }
 }
+// The four original sports; sections written before later sports were added build only these.
+const core = SP => ({ nfl: SP.nfl, cfb: SP.cfb, nba: SP.nba, cbb: SP.cbb });
 const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-9, `${msg}: ${a} != ${b}`);
 
 /* ---------- 1. real fixtures ---------- */
@@ -62,7 +64,7 @@ async function realFixtures() {
     return reply(Number(u.searchParams.get('offset')) ? [] : fx(`poly-${lg}-markets.json`));
   };
 
-  const b = await freshServer().buildBoard();
+  const b = await (S => S.buildBoard(core(S.SPORTS)))(freshServer());
   const g = (away, home) => {
     const x = b.games.find(x => x.away.abbr === away && x.home.abbr === home);
     assert.ok(x, `game ${away}@${home} missing`);
@@ -198,7 +200,7 @@ async function edgeCases() {
     return reply(poly[lg] || []);
   };
 
-  const b = await freshServer().buildBoard();
+  const b = await (S => S.buildBoard(core(S.SPORTS)))(freshServer());
   const g = id => b.games.find(x => x.id === id);
   assert.deepStrictEqual(b.errors, []);
   // Jets at Giants: both "New York", must not cross
@@ -315,6 +317,76 @@ function threeWay() {
   assert.strictEqual(EV.prob({ home: 0.6 }, 'draw'), null, 'no draw number: no draw bet');
 }
 
+/* ---------- 6. NHL: MoneyPuck + Edge Board Elo ---------- */
+
+function nhlFetch({ moneypuckStatus = 200 } = {}) {
+  const month = fx('espn-nhl-month.json');
+  const monthKey = month.events[0].date.slice(0, 7).replace('-', '');
+  return async url => {
+    const u = new URL(url);
+    if (u.host === 'site.api.espn.com') {
+      const d = u.searchParams.get('dates');
+      if (d.length === 6) return reply(d === monthKey ? month : { events: [] }); // Elo history, one month real
+      return reply(fx('espn-nhl-scoreboard.json'));
+    }
+    if (u.host === 'moneypuck.com') return moneypuckStatus === 200 ? reply(fs.readFileSync(path.join(FIX, 'moneypuck-day.htm'), 'utf8'))
+      : { ok: false, status: moneypuckStatus, text: async () => '' };
+    if (u.host === 'api.elections.kalshi.com') return reply(fx('kalshi-nhl-markets.json'));
+    return reply(fx('poly-nhl-markets.json'));
+  };
+}
+
+async function nhl() {
+  const mp = require('../lib/models/moneypuck');
+  const rows = mp.parseDay(fs.readFileSync(path.join(FIX, 'moneypuck-day.htm'), 'utf8'));
+  assert.strictEqual(rows.length, 14);
+  assert.ok(rows.every(r => Math.abs(r.probs[0] + r.probs[1] - 1) < 0.011), 'both sides sum to 100%');
+  assert.deepStrictEqual(rows[0].teams.map(t => t.name), ['WINNIPEG JETS', 'BOSTON BRUINS']);
+  assert.deepStrictEqual(rows[0].probs, [0.356, 0.644]);
+  assert.deepStrictEqual(mp.parseDay('<tr><td><h2>55%</h2></td><img src="x/logos/A.png" alt="A"><img src="x/logos/B.png" alt="B"><h2>40%</h2></tr>'), [], 'sides not summing to 100% are dropped');
+
+  global.fetch = nhlFetch();
+  let S = freshServer();
+  let b = await S.buildBoard({ nhl: S.SPORTS.nhl });
+  const g = (a, h) => b.games.find(x => x.away.abbr === a && x.home.abbr === h);
+  assert.deepStrictEqual(b.errors, []);
+  assert.deepStrictEqual(b.stats.nhl, { games: 6, models: { moneypuck: 6, 'nhl-elo': 6 }, kalshi: { listed: 6, matched: 6 }, poly: { listed: 14, matched: 6 } });
+  const bos = g('WPG', 'BOS'), tb = g('CAR', 'TB');
+  assert.deepStrictEqual([bos.models.moneypuck.home, bos.models.moneypuck.away], [0.644, 0.356]); // by name, not by column
+  assert.deepStrictEqual([tb.models.moneypuck.home, tb.models.moneypuck.away], [0.51, 0.49]);       // MoneyPuck says TBL, ESPN TB
+  assert.strictEqual(bos.models.moneypuck.marketDerived, false);
+  assert.strictEqual(g('STL', 'NYI').kalshi.home.label, 'New York I');
+  assert.strictEqual(g('NYR', 'BUF').kalshi.away.label, 'New York R');
+  assert.strictEqual(bos.kalshi.url, 'https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26nov25wpgbos');
+  assert.strictEqual(bos.poly.home.label, 'Bruins');
+  const elo = bos.models['nhl-elo'];
+  assert.ok(elo.home > 0 && elo.home < 1 && Math.abs(elo.home + elo.away - 1) < 1e-12);
+
+  // MoneyPuck refuses: NHL keeps its games and the Elo; one error line; we stop asking for a while.
+  global.fetch = nhlFetch({ moneypuckStatus: 403 });
+  S = freshServer();
+  b = await S.buildBoard({ nhl: S.SPORTS.nhl });
+  assert.deepStrictEqual(b.errors, ['NHL: MoneyPuck unavailable (HTTP 403 from moneypuck.com)']);
+  assert.strictEqual(b.stats.nhl.models['nhl-elo'], 6);
+  assert.ok(b.games.every(x => !x.models.moneypuck && x.models['nhl-elo']));
+  let asked = 0;
+  const f403 = global.fetch;
+  global.fetch = async url => { if (new URL(url).host === 'moneypuck.com') asked++; return f403(url); };
+  const M = require('../lib/models').MODELS.moneypuck;
+  await M.run('nhl', S.SPORTS.nhl, b.games).catch(() => {});
+  assert.strictEqual(asked, 0, 'after a 403, MoneyPuck is not asked again for an hour');
+
+  // Elo mechanics on the real month of results.
+  const E = require('../lib/models/nhl-elo');
+  const res = E.results([fx('espn-nhl-month.json')]);
+  assert.ok(res.length > 100 && res.every(r => r.hs !== r.as));
+  const r = E.fit(res);
+  assert.ok([...r.values()].every(v => v > 1350 && v < 1650), 'ratings stay in a sane range');
+  near([...r.values()].reduce((a, v) => a + v, 0) / r.size, 1500, 'Elo is zero-sum around 1500');
+  near(E.expect(0), 0.5, 'equal ratings, neutral ice'); near(E.expect(E.HFA), 1 / (1 + Math.pow(10, -50 / 400)), 'home ice');
+  assert.deepStrictEqual(E.seasonMonths(new Date('2026-11-24T12:00:00Z')), ['202510', '202511', '202512', '202601', '202602', '202603', '202604', '202605', '202606', '202610', '202611']);
+}
+
 /* ---------- 4. plumbing: isolation and caching ---------- */
 
 async function plumbing() {
@@ -355,6 +427,7 @@ async function plumbing() {
   await section('team-name confusion table', nameTable);
   await section('isolation and caching', plumbing);
   await section('three-way pricing', threeWay);
+  await section('NHL: MoneyPuck and Elo', nhl);
   if (failures) { console.error(`${failures} section(s) failed`); process.exit(1); }
   console.log('All checks passed');
 })();
